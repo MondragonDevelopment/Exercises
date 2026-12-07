@@ -1,0 +1,555 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\usepackage{float}
+
+\geometry{margin=2.5cm}
+
+\title{Ejercicios 5n+3}
+\author{-}
+\date{2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Capítulo 2}
+\begin{itemize}
+    % 5(0) + 3 = 3
+    \item \textbf{3. If the die in problem 1 is rolled until a red side comes up, describe a sample
+    space for the experiment. What probabilities would you assign to the various sample points?}
+
+    \textbf{Respuesta:} El espacio muestral es:
+        \[ \Omega = \{R, BR, YR, BBR, BYR, YBR, YYR, \ldots \} \]
+
+    La probabilidad de un evento $\omega$ es $P(\omega) = \frac{1}{3} \left(\frac{2}{3}\right)^{n-1}$,
+    donde $n$ es el número de lanzamientos hasta que aparece el lado rojo.
+
+
+    % 5(1) + 3 = 8
+    \item \textbf{8. One urn contains 2 white and 2 black balls; a second urn contains 2 white and
+    4 black balls. (a) If 1 ball is chosen from each urn, what is the probability that they will
+    be the same color? (b) If an urn is selected by chance and 1 ball is drawn from it, what is 
+    the probability that it will be a white ball? (c) If an urn is selected by chance and 2 balls
+    are drawn from it, what is the probabilitythat they will be the same color?}
+
+    \textbf{Respuesta (a):} Sea $w_1$ cualquier bola blanca de la urna 1; $w_2$ de la urna 2. La
+    probabilidad entonces está dada por:
+        \[ P(w_1 \cap w_2) = P(w_1)P(w_2) = (\frac{2}{4})(\frac{2}{6}) = \frac{1}{6} \]
+    Similar para las bolas negras:
+        \[ P(w_1 \cap w_2) = (\frac{2}{4})(\frac{4}{6}) = \frac{1}{3} \]
+    La probabilida final es $\frac{3}{6} = \frac{1}{2}$.
+
+    \textbf{Respuesta (b):} Se tiene que la probabilidad de bola blanca es:
+        \[ P(w) = \frac{1}{2} \frac{4}{10} = \frac{1}{5} \]
+
+    \textbf{Respuesta (c):} Se tiene que la probabilidad de bola blanca provenga de la urna 1:
+        \[ P(w_1 \cap w_1) = \frac{2}{4} \frac{1}{3} = \frac{1}{6} \]
+    
+    Para bola negra:
+        \[ P(b_1 \cap b_1) = \frac{2}{4} \frac{1}{3} = \frac{1}{6} \]
+
+    Entonces la probabilidad será $P(a) = \frac{1}{2}(\frac{1}{6} + \frac{1}{6}) = \frac{1}{6}$
+
+    En el caso de la urna 2, la probabilidad de bola blanca es:
+        \[ P(w_2 \cap w_2) = \frac{2}{6} \frac{1}{5} = \frac{1}{15} \]
+
+    Para bola negra:
+        \[ P(b_2 \cap b_2) = \frac{4}{6} \frac{3}{5} = \frac{2}{5} \]
+
+    Entonces la probabilidad es: $P(b) = \frac{1}{2}(\frac{1}{15} + \frac{2}{5}) = \frac{7}{30}$
+
+    Al final la probabilidad del evento solicitado es: $\frac{1}{6} + \frac{7}{30} = \frac{2}{5}$.
+
+
+    % 5(2) + 3 = 13
+    \item \textbf{13. Two boxes contain 1 black and 2 white balls and 2 black and 1 white ball,
+    respectively. One ball is transferred from the first to the second box, after which a
+    ball is drawn from the second box. What is the probability that it is white?}
+
+    \textbf{Respuesta:} Si una bola negra es transferida, entonces la probabilidad es:
+        \[ P(w) = \frac{1}{3} \frac{1}{4} = \frac{1}{12}\]
+    Si una bola blanca es transferida, entonces la probabilidad es:
+        \[ P(w) = \frac{2}{3} \frac{2}{4} = \frac{1}{3} \]
+    La probabilidad final es $\frac{1}{12} + \frac{1}{3} = \frac{5}{12}$.
+
+
+    % 5(3) + 3 = 18
+    \item \textbf{18. A group of business men consists of 30 percent Democrats and 70 percent Republicans.
+    If 20 percent of the Democrats and 40 percent of the Republicans smoke cigars, what is the
+    probability that a cigar-smoking businessman is a Republican?}
+    
+    \textbf{Respuesta:} Sea $D$ el evento de que un hombre de negocios es demócrata; $R$ que es
+    republicano; y $C$ que fuma cigarros. Entonces:
+        \[ P(R|C) = \frac{P(R \cap C)}{P(C)} = \frac{P(R)P(C|R)}{P(D)P(C|D) + P(R)P(C|R)} =
+            \frac{0.7*0.4}{0.3*0.2 + 0.7*0.4} = 0.82 \]
+
+
+    % 5(4) + 3 = 23
+    \item \textbf{23. If a poker hand of 5 cards is drawn from a deck, what is the probability
+    that it will contain 2 aces?}
+
+    \textbf{Respuesta:} El número de formas de elegir 2 ases de los 4 disponibles es $\binom{4}{2}$.
+    El número de formas de elegir 3 cartas de las 48 restantes es $\binom{48}{3}$. El total de manos
+    posibles es $\binom{52}{5}$. Entonces la probabilidad de que la mano contenga 2 ases es:
+    \[ P(a) = \frac{\binom{4}{2} \cdot \binom{48}{3}}{\binom{52}{5}} = 0.039 \]
+
+
+    % 5(5) + 3 = 28
+    \item \textbf{28. What is the probability that the bridge hands of north and south together
+    contain exactly 3 aces?}
+    
+    \textbf{Respuesta:} Solo hay 4 ases en la baraja, donde hay $\binom{4}{3}$ formas de elegir 3 ases.
+    Esas 3 ases serán fijas entre ambas manos. Como son dos manos, el número de formas de elegir dos
+    manos de 26 cartas es $\binom{52}{26}$. Como son exactamente 3 ases, solo podemos escoger 23 cartas
+    de las 48 restantes. Entonces la probabilidad solicitada es:
+    \[ P(a) = \frac{\binom{4}{3} \cdot \binom{48}{23}}{\binom{52}{26}} \]
+
+
+    % 5(6) + 3 = 33
+    \item \textbf{33. A tosses 3 coins and B tosses 2 coins, simultaneously. The one with the
+    greater number of heads wins. (a) What is the probability that A will win?
+    (b) What is this probability if the experiment is repeated whenever a tie occurs?}
+    
+    \textbf{Respuesta (a):} $A$ tiene $2^3 = 8$ posibles resultados y $B$ tiene $2^2 = 4$. Cuando
+    $A$ tiene 3 caras, gana con los 4 posibles resultados de $B$. Cuando $A$ tiene 2 caras, tiene
+    $\binom{3}{2} = 3$ formas de obtener 2 caras. $B$ tiene $\binom{2}{0} + \binom{2}{1} = 3$ formas
+    de obtener 0 o 1 cara, es decir hay $3 \cdot 3 = 9$ formas de que $A$ gane. Cuando $A$ tiene 1 cara,
+    tiene $\binom{3}{1} = 3$ formas de ganar.
+
+    Al final, la probabilidad de que $A$ gane es:
+    \[ P(A) = \frac{4 + 9 + 3}{8 \cdot 4} = \frac{16}{32} = \frac{1}{2} \]
+
+    \textbf{Respuesta (b):} Un empate con $0$ caras ocurre de una única forma. Con $1$ cara hay:
+        \[ \binom{3}{1} \cdot \binom{2}{1} = 3 \cdot 2 = 6 \]
+    formas de empatar. Con $2$ caras hay:
+        \[ \binom{3}{2} \cdot \binom{2}{2} = 3 \cdot 1 = 3 \]
+    formas de empatar. En total hay $1 + 6 + 3 = 10$ formas de empatar. La probabilidad de empate es:
+        \[ P(E) = \frac{10}{32} = \frac{5}{16} \]
+    La probabilidad de que $A$ gane en un primer intento es:
+        \[ P(A) = \frac{16}{32} = \frac{1}{2} \]
+    En un segundo intento, la probabilidad de que $A$ gane es:
+        \[ P(A) = \frac{1}{2} \cdot \frac{5}{16} = \frac{5}{32} \]
+    En un tercer intento, la probabilidad de que $A$ gane es:
+        \[ P(A) = \frac{1}{2} \cdot (\frac{5}{16})^2 = \frac{25}{512} \]
+    En general, la probabilidad de que $A$ gane es:
+        \[ P(A) = \frac{1}{2} + \frac{5}{32} + \frac{25}{512} + \ldots = 
+        \frac{1}{2} \sum_{n=0}^{\infty} (\frac{5}{16})^n =
+        \frac{1}{2} \cdot \frac{1}{1 - \frac{5}{16}} =
+        \frac{1}{2} \cdot \frac{16}{11} = \frac{8}{11} \]
+
+    
+    % 5(7) + 3 = 38
+    \item \textbf{38. Show that $\binom{n}{r-1} + \binom{n}{r} = \binom{n+1}{r}$}
+    
+    \textbf{Respuesta:} Se tiene lo siguiente:
+        \begin{align*}
+            \binom{n}{r-1} + \binom{n}{r} 
+            &= \frac{n!}{(r-1)!(n-r+1)!} + \frac{n!}{r!(n-r)!} \\
+            &= \frac{n!(r) + n!(n-r+1)}{r!(n-r+1)!} \\
+            &= \frac{n!(r+n-r+1)}{r!(n-r+1)!} \\
+            &= \frac{(n+1)!}{r!(n+1-r)!} \\
+            &= \binom{n+1}{r}
+        \end{align*}
+
+
+    % 5(8) + 3 = 43
+    \item \textbf{43. Graph the distribution function F(x) for the frequency function obtained
+    in problem 41.}
+
+    \textbf{Respuesta:} Los valores de $F(x)$ para el problema 41 son:
+        \[
+            \begin{aligned}
+                F(0) &= \frac{1}{32},&
+                F(1) &= \frac{1+5}{32} = \frac{6}{32},&
+                F(2) &= \frac{6+10}{32} = \frac{16}{32},\\
+                F(3) &= \frac{16+10}{32} = \frac{26}{32},&
+                F(4) &= \frac{26+5}{32} = \frac{31}{32},&
+                F(5) &= 1.
+            \end{aligned}
+        \]
+    La gráfica de la función de distribución $F(x)$ es la siguiente:
+        \begin{center}
+            \begin{tikzpicture}
+                \begin{axis}[
+                    xlabel={Número de éxitos ($x$)},
+                    ylabel={Distribución acumulativa $F(x)$},
+                    ymin=0, ymax=1,
+                    xmin=0, xmax=5,
+                    xtick={0,1,2,3,4,5},
+                    ytick={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1},
+                    grid=major,
+                    width=10cm,
+                    height=6cm,
+                    ]
+                    \addplot[ycomb, color=blue, mark=*]
+                    coordinates {(0,1/32) (1,6/32) (2,16/32) (3,26/32) (4,31/32) (5,1)};
+                \end{axis}
+            \end{tikzpicture}
+        \end{center}
+\end{itemize}
+
+
+
+\section{Capítulo 5}
+\begin{itemize}
+
+    % 5(0) + 3 = 3
+    \item \textbf{3. Calculate the mean for x, the sum of the face numbers that come up when
+rolling 2 honest dice.}
+
+    \textbf{Respuesta:} El promedio de los números de las caras que aparecen al lanzar 2 dados
+    honestos se puede calcular a través de el valor esperado:
+        \[ E[x] = E[X_1 + X_2] = E[X_1] + E[X_2]  \]
+    Donde \(X_1\) y \(X_2\) son las variables aleatorias que representan los resultados de cada dado.
+    El valor esperado de un dado justo es:
+        \[ E[X_i] = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{21}{6} = 3.5 \]
+    Por lo tanto, el valor esperado de la suma de los dos dados es:
+        \[ E[x] = E[X_1] + E[X_2] = 3.5 + 3.5 = 7 \]
+    Así que el promedio de los números de las caras que aparecen al lanzar 2 dados honestos es 7.
+
+
+    % 5(1) + 3 = 8
+    \item \textbf{8. A coin is tossed until a head appears. If a head appears on the first toss,
+the player receives \$2 from the bank. If it appears for the first time on the
+second toss, he receives \$4. In general, if it appears first on toss number k, he
+receives $2^k$ dollars. If his payment exceeds \$1,000,000, he receives only \$1,000,000.
+Calculate the mean amount to be won by the player of this game. What effect
+would placing no limit on the amount to be won have on the mean?}
+
+    \textbf{Respuesta:} Definimos la variable aleatoria $X$ como jugada donde sale cara por primera
+    vez. Se tiene entonces que:
+        \[ P(X = k) = \left(\frac{1}{2}\right)^{k-1} \cdot \frac{1}{2} \]
+    Donde \(k\) es el número de lanzamientos hasta que aparece la primera cara. El pago correspondiente es:
+        \[ Y = 2^X \]
+    Por lo tanto, el valor esperado del pago es:
+        \[ E[Y] = \sum_{k=1}^{1000000} 2^k \cdot P(X = k) \]
+    Calculando esto, obtenemos:
+        \[ E[Y] = \sum_{k=1}^{1000000} 2^k \cdot \left(\frac{1}{2}\right)^{k-1} \cdot \frac{1}{2} = \sum_{k=1}^{1000000} 1 = 1000000 \]
+    Por lo tanto, el valor esperado del pago es \$1,000,000.
+    
+    Si no hubiera límite en la cantidad a ganar, el valor esperado sería infinito, ya que la serie geométrica diverge.
+
+
+    % 5(2) + 3 = 13
+    \item \textbf{13. Suppose that weather records show that on the average 3 of the 30 days
+in November are rainy days. (a) Assuming a binomial distribution with each day
+of November as an independent trial, find the probability that next November
+will have at most 2 rainy days. (b) Give reasons why you may not be justified
+in using the binomial distribution in solving (a).}
+
+    \textbf{Respuesta (a):} La probabilidad de éxito (día lluvioso) es $p = \frac{3}{30} = 0.1$. Asumiendo
+    una distribución binomial, la probabilidad de tener a lo sumo 2 días lluviosos en noviembre es:
+        \[ P(X \leq 2) = P(X = 0) + P(X = 1) + P(X = 2) \]
+    Donde:
+        \[ P(X = k) = \binom{30}{k} p^k (1-p)^{30-k} \]
+    Calculando cada término:
+        \[ P(X = 0) = \binom{30}{0} p^0 (1-p)^{30} = (1-p)^{30} \]
+        \[ P(X = 1) = \binom{30}{1} p^1 (1-p)^{29} = 30p(1-p)^{29} \]
+        \[ P(X = 2) = \binom{30}{2} p^2 (1-p)^{28} = 435p^2(1-p)^{28} \]
+    Sumando estos valores, obtenemos:
+        \begin{align*}
+            P(X \leq 2) &= (1-p)^{30} + 30p(1-p)^{29} + 435p^2(1-p)^{28} \\
+            &= (1-0.1)^{30} + 30\cdot0.1(1-0.1)^{29} + 435\cdot(0.1)^2(1-0.1)^{28} \\
+            &= 0.411
+        \end{align*}
+
+    \textbf{Respuesta (b):} La suposición de independencia entre los días puede no ser válida, ya que el clima puede estar correlacionado
+    de un día a otro. Además, la probabilidad de lluvia puede variar a lo largo del mes debido a factores estacionales o patrones climáticos,
+    lo que podría hacer que la distribución binomial no sea una representación precisa de la realidad.
+
+
+    % 5(3) + 3 = 18
+    \item \textbf{18. Experience shows that 10 per cent of the individuals reserving tables at a
+night club will not appear. If the night club has 50 tables and takes 53 reservations,
+what is the probability that it will be ab1e to accommodate everyone appearing?}
+
+    \textbf{Respuesta:} Sea $X$ la variable aleatoria que representa el número de personas que no se presentan, que tiene probabilidad
+    de éxito $p = 0.1$. Queremos que $53 - X \leq 50$, lo que implica $X \geq 3$. Entonces, necesitamos calcular:
+        \[ P(X \geq 3) = 1 - P(X < 3) = 1 - (P(X = 0) + P(X = 1) + P(X = 2)) \]
+    Usando la distribución binomial y con $n = 53$, nos queda:
+        \[ P(X \geq 3) = 1 - \left[ \binom{53}{0} p^0 (1-p)^{53} + \binom{53}{1} p^1 (1-p)^{52} + \binom{53}{2} p^2 (1-p)^{51} \right] \]
+    Calculando cada término:
+        \[ P(X = 0) = (1-p)^{53} = (1-0.1)^{53} = (0.9)^{53} \]
+        \[ P(X = 1) = \binom{53}{1} p^1 (1-p)^{52} = 53 \cdot 0.1 \cdot (0.9)^{52} \]
+        \[ P(X = 2) = \binom{53}{2} p^2 (1-p)^{51} = 1431 \cdot (0.1)^2 \cdot (0.9)^{51} \]
+    Al final obtenemos:
+        \begin{align*}
+            P(X \geq 3) &= 1 - \left[ (0.9)^{53} + 53 \cdot 0.1 \cdot (0.9)^{52} + 1431 \cdot (0.1)^2 \cdot (0.9)^{51} \right] \\
+            &\approx 1 - (0.0038 + 0.0221 + 0.0664) \\
+            &\approx 1 - 0.0923 \\
+            &\approx 0.9077
+        \end{align*}
+
+
+    % 5(4) + 3 = 23
+    \item \textbf{23. Assume that the number of items of a certain kind purchased in a store
+    during a week's time follows a Poisson distribution with $\mu = 100$. How large
+    a stock should the merchant have on hand to yield a probability of $0.99$ that he
+    will be able to supply the demand?}
+    
+    \textbf{Respuesta:} Sea $n$ el número de artículos que el comerciante debe tener en stock. 
+    Queremos encontrar $n$ tal que:
+        \[ P(X \leq n) = 0.99 \]
+    Dado que $X$ sigue una distribución de Poisson con $\mu = 100$, la función de densidad de
+    probabilidad es:
+        \[ P(X = k) = \frac{e^{-\mu} \mu^k}{k!} \]
+    Para encontrar $n$, se debe calcular:
+        \[ P(X \leq n) = \sum_{k=0}^{n} \frac{e^{-100} 100^k}{k!} \]
+    Se puede usar una aproximación normal para la distribución de Poisson cuando $\mu$ es grande.
+    La aproximación normal sería:
+        \[ X \sim N(\mu, \sigma^2) = N(100, 100) \]
+    Usando la aproximación normal, buscamos $n$ tal que:
+        \[ P(X \leq n) \approx P\left(Z \leq \frac{n - 100}{10}\right) = 0.99 \]
+    Consultando la tabla de la distribución normal estándar, encontramos que:
+        \[ Z_{0.99} \approx 2.33 \]
+    Entonces:
+        \[ \frac{n - 100}{10} = 2.33 \]
+        \[ n - 100 = 23.3 \]
+        \[ n \approx 123.3 \]
+    Por lo tanto, el comerciante debería tener al menos 124 artículos.
+
+
+    % 5(5) + 3 = 28
+    \item \textbf{28. Show that the Poisson probabilities increase and then decrease unless
+$\mu \leq 1$. Determine what value of $x$ (function of $\mu$) has maximum probability.
+Consider the ratio of neighboring probabilities.}
+
+    \textbf{Respuesta:} Sea
+        \[p_x = P(X = x) = \frac{e^{-\mu} \mu^x}{x!}\]
+    Tenemos que considerar el cociente de probabilidades adyacentes:
+        \[\frac{p_{x+1}}{p_x} = \frac{\frac{e^{-\mu} \mu^{x+1}}{(x+1)!}}{\frac{e^{-\mu} \mu^x}{x!}} = \frac{\mu^{x+1}}{(x+1)!} \cdot \frac{x!}{\mu^x} = \frac{\mu}{x+1}\]
+    Para que las probabilidades aumenten, necesitamos que:
+        \[\frac{p_{x+1}}{p_x} > 1 \Rightarrow \frac{\mu}{x+1} > 1 \Rightarrow x < \mu - 1\]
+    Para que las probabilidades disminuyan, necesitamos que:
+        \[\frac{p_{x+1}}{p_x} < 1 \Rightarrow \frac{\mu}{x+1} < 1 \Rightarrow x > \mu - 1\]
+    Así, las probabilidades de Poisson aumentan cuando $x < \mu - 1$ y disminuyen cuando $x > \mu - 1$.
+    Si $\mu$ no es entero, el valor de $x$ que maximiza la probabilidad es $\lfloor \mu \rfloor$. Pero
+    si $\mu$ es entero, entonces tanto $x = \mu - 1$ como $x = \mu$ son máximos locales.
+
+
+    % 5(6) + 3 = 33
+    \item \textbf{33. A random variable has the frequency function $f(x) = a + bx^2 , 0 \leq x \leq 1$.
+Determine $a$ and $b$ so that its mean will be $\frac{2}{3}$.}
+
+    \textbf{Respuesta:} Sabemos que la función de densidad debe integrar a 1 en el intervalo [0, 1]:
+        \[\int_0^1 (a + bx^2) dx = 1 \rightarrow a + \frac{b}{3} = 1\]
+    Despejando a $a$:
+        \[ a = 1 - \frac{b}{3} \]
+    La esperanza matemática (media) se calcula como:
+        \[E[X] = \int_0^1 x(a + bx^2) dx = \frac{2}{3} \rightarrow \frac{a}{2} + \frac{b}{4} = \frac{2}{3}\]
+    Resolviendo estas dos ecuaciones, obtenemos:
+        \[ \frac{1 - \frac{b}{3}}{2} + \frac{b}{4} = \frac{2}{3} \]
+    Multiplicando todo por 12 para eliminar denominadores:
+        \[ 6(1 - \frac{b}{3}) + 3b = 8 \]
+        \[ 6 - 2b + 3b = 8 \]
+        \[ b = 2 \]
+    Sustituyendo $b$ en la ecuación para $a$:
+        \[ a = 1 - \frac{2}{3} = \frac{1}{3} \]
+    Por lo tanto, los valores son:
+        \[ a = \frac{1}{3}, \quad b = 2 \]
+
+
+    % 5(7) + 3 = 38
+    \item \textbf{38. Assume that the length of telephone conversations $x$ has the frequency
+function $f(x) = ae^{-ax}$. Show that the probability of a conversation lasting more
+than $t_1 + t_2$ minutes, given that it has already lasted at least $t_1$ minutes, is equal
+to the unconditional probability that it will last more than $t_2$ minutes.}
+
+    \textbf{Respuesta:} Para la primera parte, necesitamos calcular la probabilidad condicional:
+        \[ P(X > t_1 + t_2 | X \geq t_1) = \frac{P(X > t_1 + t_2 \cap X \geq t_1)}{P(X \geq t_1)} \]
+    Pero $P(X > t_1 + t_2 \cap X \geq t_1) = P(X > t_1 + t_2)$, entonces:
+        \[ P(X > t_1 + t_2 | X \geq t_1) = \frac{P(X > t_1 + t_2)}{P(X \geq t_1)} \]
+    Calculando estas probabilidades usando la función de densidad:
+        \[ P(X > t) = \int_t^\infty ae^{-ax} dx = e^{-at} \]
+    Entonces:
+        \[ P(X > t_1 + t_2 | X \geq t_1) = \frac{e^{-a(t_1 + t_2)}}{e^{-at_1}} = e^{-at_2} \]
+    Por otro lado, la probabilidad de que dure más de $t_2$ minutos es:
+        \[ P(X > t_2) = e^{-at_2} \]
+    Con lo que se demuestra que:
+        \[ P(X > t_1 + t_2 | X \geq t_1) = P(X > t_2) \]
+
+
+    % 5(8) + 3 = 43
+    \item \textbf{43. Assume that height of adult males is normally distributed with $\mu = 69$
+inches and $\sigma = 3$ inches. What is the conditional probability that an individual
+will be taller than 72 inches if it is known that he is taller than 70 inches?}
+
+    \textbf{Respuesta:} Sabemos que $X \sim N(69, 3^2)$. Queremos calcular:
+        \[ P(X > 72 | X > 70) = \frac{P(X > 72 \cap X > 70)}{P(X > 70)} = \frac{P(X > 72)}{P(X > 70)} \]
+    Calculando $P(X > 72)$ y $P(X > 70)$ usando la distribución normal estándar:
+        \[ Z = \frac{X - \mu}{\sigma} \]
+    Entonces:
+        \[ P(X > 72) = P\left(Z > \frac{72 - 69}{3}\right) = P(Z > 1) \]
+        \[ P(X > 70) = P\left(Z > \frac{70 - 69}{3}\right) = P(Z > \frac{1}{3}) \]
+    Consultando la tabla de la distribución normal estándar:
+        \[ P(Z > 1) = 0.1587 \]
+        \[ P(Z > \frac{1}{3}) = 0.3694 \]
+    Por lo tanto:
+        \[ P(X > 72 | X > 70) = \frac{0.1587}{0.3694} \approx 0.4298 \]
+
+
+    % 5(9) + 3 = 48
+    \item \textbf{48. Given $p = 0.4$ and $n = 1350$ for the binomial variable $x$, use the normal
+approximation to calculate (a) $P(510 \leq x \leq 560)$, (b) $P(x < 580)$.}
+
+    \textbf{Respuesta (a):} Para la aproximación normal, tenemos:
+        \[ \mu = np = 1350 \cdot 0.4 = 540 \]
+        \[ \sigma = \sqrt{np(1-p)} = \sqrt{1350 \cdot 0.4 \cdot 0.6} = 18 \]
+    La probabilidad que queremos calcular es:
+        \[ P(510 \leq Z \leq 560) = P(Z \leq 560) - P(Z < 510) \]
+    Calculando los valores de Z:
+        \[ Z_1 = \frac{510 - 540}{18} = -1.67 \]
+        \[ Z_2 = \frac{560 - 540}{18} = 1.11 \]
+    Consultando la tabla de la distribución normal estándar:
+        \[ P(Z < 1.11) = 0.8665 \]
+        \[ P(Z < -1.67) = 0.0475 \]
+    Por lo tanto:
+        \[ P(510 \leq x \leq 560) = 0.8665 - 0.0475 = 0.819 \]
+
+    \textbf{Respuesta (b):} La probabilidad que queremos calcular es:
+        \[ P(x < 580) = P(Z < \frac{580 - 540}{18}) = P(Z < 2.22) \]
+    Consultando la tabla de la distribución normal estándar:
+        \[ P(Z < 2.22) = 0.9868 \]
+    Por lo tanto:
+        \[ P(x < 580) = 0.9868 \]
+
+
+    % 5(10) + 3 = 53
+    \item \textbf{53. About 9 per cent of the population of the country is between 20 and 24
+years of age. A city of 12,000 has 1300 in this age group. Test to see if this city
+is typical with respect to this age group.}
+    
+    \textbf{Respuesta:} Que el 9\% de la población esté entre 20 y 24 años implica que la
+    proporción esperada es $p_0 = 0.09$. Sea $n$ el tamaño de la muestra, que es 12,000, y $x$
+    el número de individuos en el grupo de edad, que es 1300. La proporción muestral es:
+        \[ \hat{p} = \frac{x}{n} = \frac{1300}{12000} = 0.1083 \]
+    Para probar si la ciudad es típica, podemos usar una prueba de hipótesis para proporciones:
+        \[ H_0: p = 0.09 \]
+        \[ H_a: p \neq 0.09 \]
+    Calculamos el estadístico de prueba:
+        \[ z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0(1 - p_0)}{n}}} = \frac{0.1083 - 0.09}{\sqrt{\frac{0.09 \cdot 0.91}{12000}}} \approx 7.005 \]
+    Consultando la tabla de la distribución normal estándar, un valor de $z$ de 7.005 es extremadamente alto,
+    lo que indica que la diferencia es estadísticamente significativa. Se rechaza la hipótesis nula,
+    concluyendo que la ciudad no es típica con respecto a este grupo de edad.
+
+
+    % 5(11) + 3 = 58
+    \item \textbf{58. A sample is to be taken in a city to estimate the percentage of families
+willing to pay 200 dollars for a home freezer. It is desired to have, with a
+probability of $0.95$, an estimate correct to within $2\frac{1}{2}$ per cent absolute. Tentatively,
+it is estimated that the true percentage is near 20 per cent. How large a sample
+will be required?}
+
+    \textbf{Respuesta:} Primero identifiquemos que el nivel de confianza es del $0.95$, el margen
+    de error es $E = 0.025$, y la proporción estimada es $\hat{p} = 0.20$. La fórmula para el tamaño de la muestra
+    para una proporción es:
+        \[ n = \left( \frac{Z_{\alpha/2}^2 \hat{p}(1 - \hat{p})}{E^2} \right) \]
+    Para un nivel de confianza del 95\%, $Z_{\alpha/2} \approx 1.96$. Sustituyendo los valores:
+        \[ n = \frac{(1.96)^2 \cdot 0.20 \cdot 0.80}{(0.025)^2} \approx 983.45 \]
+    Por lo tanto, se requerirá una muestra de al menos 984 familias para cumplir con los criterios establecidos.
+
+
+    % 5(12) + 3 = 63
+    \item \textbf{63. If the number of telephone calls coming in to a given switchboard during
+a period of a minute follows a Poisson distribution with $\mu = 10$ and the switchboard can
+handle at most 20 calls per minute, (a) what is the probability, using a
+normal approximation, that during the next minute the switchboard will be
+overtaxed ? (b) What is the approximate probability that it will not be overtaxed
+during an hour's service if the numbers of calls in consecutive minutes are
+assumed to be independently distributed?}
+    
+    \textbf{Respuesta (a):} Sea $X$ la variable aleatoria que representa el número de llamadas en un minuto,
+    con $X \sim Poisson(\mu = 10)$. La probabilidad de que el switchboard esté sobrecargado es:
+        \[ P(X > 20) \]
+    Usando la aproximación normal, tenemos:
+        \[ \mu = 10, \quad \sigma = \sqrt{10} \]
+    Calculamos el valor de Z:
+        \[ Z = \frac{20.5 - 10}{\sqrt{10}} \approx 3.32 \]
+    Consultando la tabla de la distribución normal estándar:
+        \[ P(Z > 3.32) \approx 0.00045 \]
+    Por lo tanto, la probabilidad de que el switchboard esté sobrecargado durante el próximo minuto es
+    aproximadamente $0.045\%$.
+
+    \textbf{Respuesta (b):} Para que el switchboard no esté sobrecargado durante una hora (60 minutos), necesitamos que
+    no haya más de 20 llamadas en cada minuto. La probabilidad de que no esté sobrecargado en un minuto es:
+        \[ P(X \leq 20) \approx 1 - 0.00045 = 0.99955 \]
+    Dado que los minutos son independientes, la probabilidad de que no esté sobrecargado durante una hora es:
+        \[ P(\text{no sobrecarga en 60 minutos}) = (0.99955)^{60} \approx 0.973 \]
+    Por lo tanto, la probabilidad aproximada de que el switchboard no esté sobrecargado durante una hora es
+    aproximadamente $97.3\%$.
+
+
+    % 5(13) + 3 = 68
+    \item \textbf{68. Fit a Poisson function to the following "famous" data on the number of
+deaths from the kick of a horse per anny corps per year, for 10 Prussian Army
+Corps for 20 years. The total number of units here, an army-corps year, is 200.}
+        \begin{center}
+            \begin{tabular}{|c|c|c|c|c|c|}
+                \hline
+                x & 0 & 1 & 2 & 3 & 4 \\
+                \hline
+                f & 109 & 65 & 22 & 3 & 1 \\
+                \hline
+            \end{tabular}
+        \end{center}
+    
+    \textbf{Respuesta:} Agreguemos una nueva fila a la tabla que represente $xf(x)$:
+        \begin{center}
+            \begin{tabular}{|c|c|c|c|c|c|}
+                \hline
+                x & 0 & 1 & 2 & 3 & 4 \\
+                \hline
+                f & 109 & 65 & 22 & 3 & 1 \\
+                \hline
+                xf(x) & 0 & 65 & 44 & 9 & 4 \\
+                \hline
+            \end{tabular}
+        \end{center}
+    Calculamos la media $\mu$:
+        \[ \mu = \frac{\sum xf(x)}{\sum f(x)} = \frac{0 + 65 + 44 + 9 + 4}{109 + 65 + 22 + 3 + 1} = \frac{122}{200} = 0.61 \]
+    Por lo tanto, la función de Poisson ajustada es
+        \[ P(X = x) = \frac{e^{-0.61} (0.61)^x}{x!} \]
+
+
+    % 5(14) + 3 = 73
+    \item \textbf{73. A bag contains 2 red, 3 green, and 4 black balls. If 4 balls are drawn in
+succession with replacement each time, what is the probability of getting 1 red,
+1 green, and 2 black balls?}
+    
+    \textbf{Respuesta:} La probabilidad de sacar una bola roja es $P(R) = \frac{2}{9}$; de la verde es
+    $P(G) = \frac{3}{9} = \frac{1}{3}$; y de la negra es $P(B) = \frac{4}{9}$.
+    La probabilidad de obtener 1 roja, 1 verde y 2 negras en cualquier orden es:
+        \[ P(1R, 1G, 2B) = \frac{4!}{1!1!2!} \cdot P(R) \cdot P(G) \cdot P(B)^2 \]
+    Sustituyendo los valores:
+        \[ P(1R, 1G, 2B) = \frac{4!}{1!1!2!} \cdot \frac{2}{9} \cdot \frac{1}{3} \cdot \left(\frac{4}{9}\right)^2
+        = 12 \cdot \frac{2}{9} \cdot \frac{1}{3} \cdot \frac{16}{81} = \frac{384}{2187} \]
+
+
+    % 5(15) + 3 = 78
+    \item \textbf{78. Given $f(x) = e^{-x}, x \geq 0$, find, by the change of variable technique, the frequency
+function of the variable (a) $y = 1/x$ and (b) $y = \log_e x$.}
+
+    \textbf{Respuesta (a):} Primero es necesario encontrar la función inversa de $y = 1/x$, que es $x = 1/y$. El dominio
+    de $y$ es $y > 0$. La derivada de la función inversa es:
+        \[ \frac{dx}{dy} = -\frac{1}{y^2} \]
+    La función de densidad de probabilidad de $Y$ se obtiene mediante la fórmula de cambio de variable:
+        \[ g(y) = f(x) \left| \frac{dx}{dy} \right| = e^{-1/y} \cdot \frac{1}{y^2}, \quad y > 0 \]
+
+    \textbf{Respuesta (b):} Para $y = \log_e x$, la función inversa es $x = e^y$, con dominio $y \in \mathbb{R}$.
+    La derivada de la función inversa es:
+        \[ \frac{dx}{dy} = e^y \]
+    La función de densidad de probabilidad de $Y$ es:
+        \[ g(y) = f(x) \left| \frac{dx}{dy} \right| = e^{-e^y} \cdot e^y = e^{y - e^y}, \quad y \in \mathbb{R} \]
+
+\end{itemize}
+\end{document}
