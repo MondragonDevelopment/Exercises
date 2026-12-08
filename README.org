@@ -1,4 +1,0 @@
-#+title: README
-#+author: MondragonDevelopment
-
-This repo stores the Chimal Homeworks
