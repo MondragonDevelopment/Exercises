@@ -249,14 +249,90 @@
 \begin{enumerate}
 \item Calculate the mean for the distribution given in Table 2,
   Chapter 2, for the 2 altered dice.
+
+  \textbf{Solución}\\
+  La distribución que se describe consiste del lanzamiento de dos
+  dados de 6 caras alterados, de manera que cada uno tiene dos caras
+  con 2 puntos, pero ninguna con 1. Debido a que al lanzarlos, los
+  resultados son independientes, podemos utilizar la linearidad de la
+  esperanza:
+  $$ \mu = E[x + y] = E[x] + E[y] $$
+  Donde $x$ es el resultado del primer dado y $y$ el del
+  segundo. Ambos tienen la misma esperanza, dada por:
+  $$ E[x] = \dfrac{2+2+3+4+5+6}{6} = \dfrac{22}{6} = \dfrac{11}{3} $$
+  Por lo tanto,
+  $$ \mu = 2 E[x] = \dfrac{22}{3} \approx 7.\overline{3} $$
+  
 \item If an urn contains 10 white and 5 black balls and 3 balls are
   drawn without replacement, what is the mean number of black balls
   that will be obtained? Calculate the mean by using definition (1) of
   the text, where $ x $ denotes the number of black balls obtained.
+
+  \textbf{Solución}\\
+  Es necesario calcular la probabilidad de cada resultado posible.\\
+  $x=0$:
+  $$ P(0) = \dfrac{\binom{5}{0} \binom{10}{3}}{\binom{15}{3}} = \dfrac{(1)(120)}{455} = \dfrac{120}{455} $$
+  $x=1$:
+  $$ P(1) = \dfrac{\binom{5}{1} \binom{10}{2}}{\binom{15}{3}} = \dfrac{(5)(45)}{455} = \dfrac{225}{455} $$
+  $x=2$:
+  $$ P(2) = \dfrac{\binom{5}{2} \binom{10}{1}}{\binom{15}{3}} = \dfrac{(10)(10)}{455} = \dfrac{100}{455} $$
+  $x=3$:
+  $$ P(3) = \dfrac{\binom{5}{3} \binom{10}{0}}{\binom{15}{3}} = \dfrac{(10)(1)}{455} = \dfrac{10}{455} $$
+  La media es el primer momento, por lo tanto:
+  \begin{align*}
+    \mu &= \sum_{x=0}^3 x^1 P(x) \\
+      &= \dfrac{1}{455} \left[ (0)(120) + (1)(225) + (2)(100) + (3)(10) \right] \\
+      &= \dfrac{0 + 225 + 200 + 30}{455} \\
+      &= \dfrac{455}{455} \\
+      &= 1
+  \end{align*}
+  
 \item In calculating binomial probabilities, it is convenient to
   calculate $ f(x+1) $ from $ f(x) $ by the formula
   $ f(x+1) = k(x)f(x) $, where $ k(x) = \dfrac{n - xp}{x + 1q} $. Show
   that this formula is correct.
+
+  \textbf{Solución}\\
+  
+  La función de masa de probabilidad de una variable aleatoria binomial $X \sim \text{Binomial}(n, p)$, donde $q = 1 - p$, está definida para $x = 0, 1, 2, \dots, n$ como:
+  \begin{equation*}
+    f(x) = P(X = x) = \binom{n}{x} p^x q^{n-x}
+  \end{equation*}
+
+  Evaluando la función en $x + 1$ (para $x = 0, 1, \dots, n-1$), obtenemos:
+  \begin{equation*}
+    f(x+1) = \binom{n}{x+1} p^{x+1} q^{n-(x+1)}
+  \end{equation*}
+
+  Para encontrar la relación entre $f(x+1)$ y $f(x)$, calculamos el cociente $\dfrac{f(x+1)}{f(x)}$:
+  \begin{equation*}
+    \frac{f(x+1)}{f(x)} = \frac{\dbinom{n}{x+1} p^{x+1} q^{n-x-1}}{\dbinom{n}{x} p^x q^{n-x}}
+  \end{equation*}
+
+  Expandimos los coeficientes binomiales utilizando su definición en términos de factoriales, $\binom{n}{k} = \frac{n!}{k!(n-k)!}$:
+  \begin{align*}
+    \frac{f(x+1)}{f(x)} &= \frac{\dfrac{n!}{(x+1)!(n-x-1)!}}{\dfrac{n!}{x!(n-x)!}} \cdot \frac{p^{x+1}}{p^x} \cdot \frac{q^{n-x-1}}{q^{n-x}} \\[10pt]
+                        &= \frac{n!}{(x+1)!(n-x-1)!} \cdot \frac{x!(n-x)!}{n!} \cdot p \cdot q^{-1}
+  \end{align*}
+
+  Aplicamos las propiedades recursivas del factorial, $(x+1)! = (x+1)x!$ y $(n-x)! = (n-x)(n-x-1)!$, para simplificar la expresión:
+  \begin{align*}
+    \frac{f(x+1)}{f(x)} &= \frac{x!}{(x+1)x!} \cdot \frac{(n-x)(n-x-1)!}{(n-x-1)!} \cdot \frac{p}{q} \\[10pt]
+                        &= \frac{n-x}{x+1} \cdot \frac{p}{q} \\[10pt]
+                        &= \frac{(n-x)p}{(x+1)q}
+  \end{align*}
+
+  Definimos el factor $k(x)$ como:
+  \begin{equation*}
+    k(x) = \frac{(n-x)p}{(x+1)q}
+  \end{equation*}
+
+  Finalmente, despejando $f(x+1)$, se concluye que:
+  \begin{equation*}
+    f(x+1) = k(x)f(x)
+  \end{equation*}
+  lo cual demuestra que la fórmula de recurrencia es correcta (notando que los paréntesis en el numerador y denominador son necesarios para evitar ambigüedades algebraicas en la expresión original).
+  
 \item In the world series for the baseball, the series is concluded
   when 1 team has won 4 games. Let $ p $ be the probability of the
   team $ A $ winning a single game and assume that this probability of
@@ -265,6 +341,54 @@
   series ending in 4, 5, 6, or 7 games are .125, .25, .3125, and
   .3125, respectively, when $ p = \dfrac{1}{2} $, and .21, .30, .27,
   and .22, respectively, when $ p = \dfrac{2}{3} $.
+
+  \textbf{Solución}\\
+  Sea $X$ la variable aleatoria que representa el número total de
+  juegos necesarios para que concluya la Serie Mundial. La serie
+  termina en el momento en que alguno de los dos equipos ($A$ o $B$)
+  alcanza su cuarta victoria. Dado que el equipo $A$ tiene una
+  probabilidad constante $p$ de ganar un juego individual, la
+  probabilidad de que gane el equipo $B$ es $q = 1 - p$.
+
+  Para que la serie concluya exactamente en $x$ juegos ($x \in \{4, 5, 6, 7\}$), deben ocurrir uno de dos eventos mutuamente excluyentes:
+  \begin{enumerate}
+  \item El equipo $A$ gana el juego $x$, habiendo ganado exactamente $3$ de los $x-1$ juegos anteriores.
+  \item El equipo $B$ gana el juego $x$, habiendo ganado exactamente $3$ de los $x-1$ juegos anteriores.
+  \end{enumerate}
+
+  Utilizando la distribución binomial negativa, la probabilidad de que la serie termien en $x$ juegos está dada por:
+  \begin{equation*}
+    P(X = x) = \binom{x-1}{3} p^3 q^{(x-1)-3} \cdot p + \binom{x-1}{3} q^3 p^{(x-1)-3} \cdot q = \binom{x-1}{3} \left( p^4 q^{x-4} + q^4 p^{x-4} \right)
+  \end{equation*}
+
+  Evaluamos la expresión general para cada valor de $x$:
+  \begin{align*}
+    P(X = 4) &= \binom{3}{3} \left( p^4 q^0 + q^4 p^0 \right) = p^4 + q^4 \\[6pt]
+    P(X = 5) &= \binom{4}{3} \left( p^4 q^1 + q^4 p^1 \right) = 4pq\left( p^3 + q^3 \right) \\[6pt]
+    P(X = 6) &= \binom{5}{3} \left( p^4 q^2 + q^4 p^2 \right) = 10p^2q^2\left( p^2 + q^2 \right) \\[6pt]
+    P(X = 7) &= \binom{6}{3} \left( p^4 q^3 + q^4 p^3 \right) = 20p^3q^3\left( p + q \right) = 20p^3q^3
+  \end{align*}
+
+  Caso 1: $p = \dfrac{1}{2}$
+
+  Si $p = \dfrac{1}{2}$, entonces $q = 1 - \dfrac{1}{2} = \dfrac{1}{2}$. Sustituyendo estos valores:
+  \begin{align*}
+    P(X = 4) &= \left(\frac{1}{2}\right)^4 + \left(\frac{1}{2}\right)^4 = \frac{1}{16} + \frac{1}{16} = \frac{2}{16} = 0.125 \\[8pt]
+    P(X = 5) &= 4\left(\frac{1}{2}\right)\left(\frac{1}{2}\right)\left[ \left(\frac{1}{2}\right)^3 + \left(\frac{1}{2}\right)^3 \right] = 4\left(\frac{1}{4}\right)\left(\frac{2}{8}\right) = \frac{1}{4} = 0.25 \\[8pt]
+    P(X = 6) &= 10\left(\frac{1}{2}\right)^2\left(\frac{1}{2}\right)^2\left[ \left(\frac{1}{2}\right)^2 + \left(\frac{1}{2}\right)^2 \right] = 10\left(\frac{1}{16}\right)\left(\frac{2}{4}\right) = \frac{5}{16} = 0.3125 \\[8pt]
+    P(X = 7) &= 20\left(\frac{1}{2}\right)^3\left(\frac{1}{2}\right)^3 = 20\left(\frac{1}{64}\right) = \frac{5}{16} = 0.3125
+  \end{align*}
+
+  Caso 2: $p = \dfrac{2}{3}$
+
+  Si $p = \dfrac{2}{3}$, entonces $q = 1 - \dfrac{2}{3} = \dfrac{1}{3}$. Sustituyendo estos valores:
+  \begin{align*}
+    P(X = 4) &= \left(\frac{2}{3}\right)^4 + \left(\frac{1}{3}\right)^4 = \frac{16 + 1}{81} = \frac{17}{81} \approx 0.2099 \approx 0.21 \\[8pt]
+    P(X = 5) &= 4\left(\frac{2}{3}\right)\left(\frac{1}{3}\right)\left[ \left(\frac{2}{3}\right)^3 + \left(\frac{1}{3}\right)^3 \right] = \frac{8}{9}\left(\frac{8 + 1}{27}\right) = \frac{72}{243} = \frac{8}{27} \approx 0.2963 \approx 0.30 \\[8pt]
+    P(X = 6) &= 10\left(\frac{2}{3}\right)^2\left(\frac{1}{3}\right)^2\left[ \left(\frac{2}{3}\right)^2 + \left(\frac{1}{3}\right)^2 \right] = 10\left(\frac{4}{81}\right)\left(\frac{4 + 1}{9}\right) = \frac{200}{729} \approx 0.2743 \approx 0.27 \\[8pt]
+    P(X = 7) &= 20\left(\frac{2}{3}\right)^3\left(\frac{1}{3}\right)^3 = 20\left(\frac{8}{729}\right) = \frac{160}{729} \approx 0.2195 \approx 0.22
+  \end{align*}
+  
 \item Suppose the number of telephone calls an operator receives from
   $ 9:00 $ to $ 9:05 $ follows a Poisson distribution with $ \mu = 3 $.
   \begin{enumerate}
@@ -273,17 +397,219 @@
   \item Find the probability that in the next 3 days the operator will
     receive a total of 1 call in that time interval
   \end{enumerate}
+
+  \textbf{Solución:}
+
+  Sea $X$ la variable aleatoria que representa el número de llamadas telefónicas que recibe el operador en el intervalo de 5 minutos (de $9:00$ a $9:05$) en un día determinado. Según el enunciado, $X$ sigue una distribución de Poisson con parámetro $\mu = 3$:
+  \begin{equation*}
+    X \sim \text{Poisson}(\mu = 3)
+  \end{equation*}
+
+  La función de masa de probabilidad para una distribución de Poisson está dada por:
+  \begin{equation*}
+    P(X = x) = \frac{e^{-\mu} \mu^x}{x!}, \quad x = 0, 1, 2, \dots
+  \end{equation*}
+
+  \begin{enumerate}
+  \item \textbf{Probabilidad de no recibir llamadas mañana:}
+    
+    Buscamos la probabilidad de que $X = 0$:
+    \begin{align*}
+      P(X = 0) &= \frac{e^{-3} \cdot 3^0}{0!} \\[8pt]
+               &= \frac{e^{-3} \cdot 1}{1} \\[8pt]
+               &= e^{-3} \approx 0.0498
+    \end{align*}
+    Por lo tanto, la probabilidad de que el operador no reciba llamadas mañana en ese intervalo es de aproximadamente $0.0498$ (o $4.98\%$).
+
+  \item \textbf{Probabilidad de recibir un total de 1 llamada en los próximos 3 días:}
+    
+    Sean $X_1, X_2, X_3$ las variables aleatorias independientes que representan el número de llamadas recibidas en ese intervalo durante cada uno de los próximos 3 días, respectivamente, con $X_i \sim \text{Poisson}(\mu = 3)$.
+    
+    Por la propiedad reproductiva de la distribución de Poisson, la suma de variables aleatorias de Poisson independientes también sigue una distribución de Poisson cuyo parámetro es la suma de los parámetros individuales. Sea $Y = X_1 + X_2 + X_3$ el número total de llamadas en los 3 días:
+    \begin{equation*}
+      Y \sim \text{Poisson}(\mu_{\text{total}} = 3 + 3 + 3 = 9)
+    \end{equation*}
+    
+    Calculamos la probabilidad de que $Y = 1$:
+    \begin{align*}
+      P(Y = 1) &= \frac{e^{-9} \cdot 9^1}{1!} \\[8pt]
+               &= 9e^{-9} \approx 0.00111
+    \end{align*}
+    Por lo tanto, la probabilidad de recibir exactamente 1 llamada en total durante los próximos 3 días en ese horario es de aproximadamente $0.00111$ (o $0.111\%$).
+  \end{enumerate}
+  
 \item What is the probability that one will arrive at a red signal at
   an intersection if one's time of arrival is by chance and the signal
   alternates from 20 seconds of green to 40 seconds of red?
+
+  \textbf{Solución:}
+
+  El ciclo completo del semáforo consiste en una fase de luz verde seguida de una fase de luz roja, sin considerar tiempos intermedios de luz amarilla. La duración total del ciclo $T$ es:
+  \begin{equation*}
+    T = T_{\text{verde}} + T_{\text{rojo}} = 20\text{ segundos} + 40\text{ segundos} = 60\text{ segundos}
+  \end{equation*}
+
+  Dado que el instante de llegada a la intersección ocurre completamente al azar, el tiempo de llegada dentro de un ciclo del semáforo puede modelarse mediante una variable aleatoria continua $X$ con distribución uniforme en el intervalo $[0, 60]$:
+  \begin{equation*}
+    X \sim \text{Uniforme}(0, 60)
+  \end{equation*}
+
+  La función de densidad de probabilidad de $X$ está dada por:
+  \begin{equation*}
+    f(x) = \begin{cases} 
+      \dfrac{1}{60}, & \text{si } 0 \le x \le 60 \\[8pt]
+      0, & \text{en otro caso}
+    \end{cases}
+  \end{equation*}
+
+  Si tomamos el inicio de la luz verde como $x = 0$, el semáforo permanece en verde durante el intervalo $[0, 20)$ y en rojo durante el intervalo $[20, 60]$. Por lo tanto, la probabilidad de llegar cuando la luz está en rojo es:
+  \begin{align*}
+    P(\text{Rojo}) &= P(20 \le X \le 60) \\[8pt]
+                   &= \int_{20}^{60} \frac{1}{60} \, dx \\[8pt]
+                   &= \frac{60 - 20}{60} \\[8pt]
+                   &= \frac{40}{60} = \frac{2}{3} \approx 0.6667
+  \end{align*}
+
+  Por lo tanto, la probabilidad de encontrarse con el semáforo en rojo es $\dfrac{2}{3}$ (o aproximadamente $66.67\%$).
+
 \item If $ f(x) - cx $, $ 0 \le x \le 1 $, find
   \begin{enumerate}
   \item The mean and variance of $ x $
   \item The mean and variance of $ x^2 $
   \end{enumerate}
+
+  \textbf{Solución:}
+
+  \textit{Nota:} Se asume que la función de densidad de probabilidad es $f(x) = cx$ para $0 \le x \le 1$, y $f(x) = 0$ en cualquier otro caso.
+
+  Determinación de la constante $c$
+
+  Para que $f(x)$ sea una función de densidad de probabilidad válida, debe satisfacer la condición de normalización:
+  \begin{equation*}
+    \int_{-\infty}^{\infty} f(x) \, dx = 1
+  \end{equation*}
+
+  Sustituyendo $f(x)$ en el intervalo correspondiente:
+  \begin{equation*}
+    \int_{0}^{1} cx \, dx = c \left[ \frac{x^2}{2} \right]_{0}^{1} = \frac{c}{2} = 1 \implies c = 2
+  \end{equation*}
+
+  Por lo tanto, la función de densidad es:
+  \begin{equation*}
+    f(x) = \begin{cases} 
+      2x, & \text{si } 0 \le x \le 1 \\ 
+      0, & \text{en otro caso} 
+    \end{cases}
+  \end{equation*}
+
+  \begin{enumerate}
+  \item \textbf{Media y varianza de $X$:}
+
+    La media (valor esperado) de $X$ se calcula como:
+    \begin{equation*}
+      \mu_X = E[X] = \int_{0}^{1} x \cdot f(x) \, dx = \int_{0}^{1} x(2x) \, dx = 2 \int_{0}^{1} x^2 \, dx = 2 \left[ \frac{x^3}{3} \right]_{0}^{1} = \frac{2}{3}
+    \end{equation*}
+
+    Para hallar la varianza, primero calculamos el segundo momento $E[X^2]$:
+    \begin{equation*}
+      E[X^2] = \int_{0}^{1} x^2 \cdot f(x) \, dx = \int_{0}^{1} x^2(2x) \, dx = 2 \int_{0}^{1} x^3 \, dx = 2 \left[ \frac{x^4}{4} \right]_{0}^{1} = \frac{2}{4} = \frac{1}{2}
+    \end{equation*}
+
+    Aplicamos la fórmula $\text{Var}(X) = E[X^2] - (E[X])^2$:
+    \begin{equation*}
+      \sigma_X^2 = \text{Var}(X) = \frac{1}{2} - \left(\frac{2}{3}\right)^2 = \frac{1}{2} - \frac{4}{9} = \frac{9 - 8}{18} = \frac{1}{18}
+    \end{equation*}
+
+  \item \textbf{Media y varianza de $X^2$:}
+
+    La media de $X^2$ corresponde al segundo momento de $X$, ya calculado previamente:
+    \begin{equation*}
+      \mu_{X^2} = E[X^2] = \frac{1}{2}
+    \end{equation*}
+
+    Para hallar la varianza de $X^2$, necesitamos calcular $E[(X^2)^2] = E[X^4]$:
+    \begin{equation*}
+      E[X^4] = \int_{0}^{1} x^4 \cdot f(x) \, dx = \int_{0}^{1} x^4(2x) \, dx = 2 \int_{0}^{1} x^5 \, dx = 2 \left[ \frac{x^6}{6} \right]_{0}^{1} = \frac{2}{6} = \frac{1}{3}
+    \end{equation*}
+
+    Finalmente, aplicamos la definición de varianza para $X^2$, $\text{Var}(X^2) = E[X^4] - (E[X^2])^2$:
+    \begin{equation*}
+      \sigma_{X^2}^2 = \text{Var}(X^2) = \frac{1}{3} - \left(\frac{1}{2}\right)^2 = \frac{1}{3} - \frac{1}{4} = \frac{4 - 3}{12} = \frac{1}{12}
+    \end{equation*}
+  \end{enumerate}
+
 \item Find the moment generating function for the triangular
   distribution whose frequency function is given by
   $ f(x) = x , 0 \le x \le 1, f(x) = 2 - x, 1 < x \le 2 $.
+
+  \textbf{Solución:}
+
+  La función generadora de momentos (FGM) de una variable aleatoria continua $X$ se define como:
+  \begin{equation*}
+    M_X(t) = E[e^{tX}] = \int_{-\infty}^{\infty} e^{tx} f(x) \, dx
+  \end{equation*}
+
+  Dada la función de densidad triangular definida a trozos:
+  \begin{equation*}
+    f(x) = \begin{cases} 
+      x, & \text{si } 0 \le x \le 1 \\ 
+      2 - x, & \text{si } 1 < x \le 2 \\ 
+      0, & \text{en otro caso} 
+    \end{cases}
+  \end{equation*}
+
+  Dividimos la integral en dos intervalos correspondientes al dominio de definición de $f(x)$:
+  \begin{equation*}
+    M_X(t) = \int_{0}^{1} x e^{tx} \, dx + \int_{1}^{2} (2 - x) e^{tx} \, dx
+  \end{equation*}
+
+  Caso 1: $t \neq 0$
+
+  Para evaluar ambas integrales, aplicamos integración por partes utilizando la fórmula $\int u \, dv = uv - \int v \, du$:
+  \begin{align*}
+    \int x e^{tx} \, dx &= \frac{x e^{tx}}{t} - \int \frac{e^{tx}}{t} \, dx = \frac{x e^{tx}}{t} - \frac{e^{tx}}{t^2} \\[8pt]
+    \int e^{tx} \, dx &= \frac{e^{tx}}{t}
+  \end{align*}
+
+  Evaluamos la primera integral definida ($I_1$):
+  \begin{align*}
+    I_1 = \int_{0}^{1} x e^{tx} \, dx &= \left[ \frac{x e^{tx}}{t} - \frac{e^{tx}}{t^2} \right]_{0}^{1} \\[8pt]
+                                   &= \left( \frac{e^t}{t} - \frac{e^t}{t^2} \right) - \left( 0 - \frac{1}{t^2} \right) \\[8pt]
+                                   &= \frac{e^t}{t} - \frac{e^t}{t^2} + \frac{1}{t^2}
+  \end{align*}
+
+  Evaluamos la segunda integral definida ($I_2$):
+  \begin{align*}
+    I_2 = \int_{1}^{2} (2 - x) e^{tx} \, dx &= 2 \int_{1}^{2} e^{tx} \, dx - \int_{1}^{2} x e^{tx} \, dx \\[8pt]
+                                         &= 2 \left[ \frac{e^{tx}}{t} \right]_{1}^{2} - \left[ \frac{x e^{tx}}{t} - \frac{e^{tx}}{t^2} \right]_{1}^{2} \\[8pt]
+                                         &= \frac{2e^{2t} - 2e^t}{t} - \left[ \left( \frac{2e^{2t}}{t} - \frac{e^{2t}}{t^2} \right) - \left( \frac{e^t}{t} - \frac{e^t}{t^2} \right) \right] \\[8pt]
+                                         &= \frac{2e^{2t}}{t} - \frac{2e^t}{t} - \frac{2e^{2t}}{t} + \frac{e^{2t}}{t^2} + \frac{e^t}{t} - \frac{e^t}{t^2} \\[8pt]
+                                         &= -\frac{e^t}{t} + \frac{e^{2t}}{t^2} - \frac{e^t}{t^2}
+  \end{align*}
+
+  Sumamos ambos resultados para obtener $M_X(t)$:
+  \begin{align*}
+    M_X(t) = I_1 + I_2 &= \left( \frac{e^t}{t} - \frac{e^t}{t^2} + \frac{1}{t^2} \right) + \left( -\frac{e^t}{t} + \frac{e^{2t}}{t^2} - \frac{e^t}{t^2} \right) \\[8pt]
+                       &= \frac{e^{2t} - 2e^t + 1}{t^2} \\[8pt]
+                       &= \left( \frac{e^t - 1}{t} \right)^2
+  \end{align*}
+
+  Caso 2: $t = 0$
+
+  Por definición, cuando $t = 0$:
+  \begin{equation*}
+    M_X(0) = E[e^{0 \cdot X}] = E[1] = 1
+  \end{equation*}
+  (Nótese que $\lim_{t \to 0} \left(\frac{e^t - 1}{t}\right)^2 = 1^2 = 1$, por lo que la función es continua en $t = 0$).
+
+  La función generadora de momentos de la distribución triangular dada es:
+  \begin{equation*}
+    M_X(t) = \begin{cases} 
+      \left( \dfrac{e^t - 1}{t} \right)^2, & \text{si } t \neq 0 \\[12pt]
+      1, & \text{si } t = 0
+    \end{cases}
+  \end{equation*}
+
 \item Fit a normal curve to the histogram for the data of problem 3,
   Chapter 4.
 \item A die is tossed 90 times. Find the probability of getting 15
@@ -292,6 +618,76 @@
   \item Using the binomial formula and tables of factorials
   \item Using the normal curve approximation
   \end{enumerate}
+
+  \textbf{Solución:}
+
+  Sea $X$ la variable aleatoria que representa el número de ases (caras con el número 1) obtenidos al lanzar un dado equilibrado $n = 90$ veces. En cada lanzamiento independiente, la probabilidad de obtener un as es $p = \dfrac{1}{6}$, y la probabilidad de no obtenerlo es $q = 1 - p = \dfrac{5}{6}$.
+
+  Por lo tanto, $X$ sigue una distribución binomial:
+  \begin{equation*}
+    X \sim \text{Binomial}\left(n = 90, p = \frac{1}{6}\right)
+  \end{equation*}
+
+  \begin{enumerate}
+  \item \textbf{Usando la fórmula binomial y logaritmos de factoriales:}
+
+    La función de masa de probabilidad de $X$ evaluada en $x = 15$ está dada por:
+    \begin{equation*}
+      P(X = 15) = \binom{90}{15} \left(\frac{1}{6}\right)^{15} \left(\frac{5}{6}\right)^{75} = \frac{90!}{15! \, 75!} \cdot \frac{5^{75}}{6^{90}}
+    \end{equation*}
+
+    Dado que los factoriales son sumamente grandes para calcularse directamente, empleamos logaritmos decimales ($\log_{10}$) obtenidos a partir de tablas de logaritmos de factoriales:
+    \begin{equation*}
+      \log_{10} P(X = 15) = \log_{10}(90!) - \log_{10}(15!) - \log_{10}(75!) + 75\log_{10}(5) - 90\log_{10}(6)
+    \end{equation*}
+
+    Sustituyendo los valores tabulados (con 5 cifras decimales):
+    \begin{align*}
+      \log_{10}(90!) &\approx 138.17194 \\
+      \log_{10}(15!) &\approx 12.11650 \\
+      \log_{10}(75!) &\approx 109.39461 \\
+      75\log_{10}(5) &\approx 75(0.69897) = 52.42275 \\
+      90\log_{10}(6) &\approx 90(0.77815) = 70.03361
+    \end{align*}
+
+    Realizando la suma algebraica:
+    \begin{align*}
+      \log_{10} P(X = 15) &= 138.17194 - 12.11650 - 109.39461 + 52.42275 - 70.03361 \\[6pt]
+                          &= -0.95003 = 9.04997 - 10
+    \end{align*}
+
+    Calculando el antilogaritmo:
+    \begin{equation*}
+      P(X = 15) = 10^{-0.95003} \approx 0.1122
+    \end{equation*}
+
+  \item \textbf{Usando la aproximación mediante la curva normal:}
+
+    Calculamos la media ($\mu$) y la desviación estándar ($\sigma$) de la distribución binomial:
+    \begin{align*}
+      \mu &= np = 90 \left(\frac{1}{6}\right) = 15 \\[8pt]
+      \sigma &= \sqrt{npq} = \sqrt{90 \left(\frac{1}{6}\right)\left(\frac{5}{6}\right)} = \sqrt{\frac{75}{6}} = \sqrt{12.5} \approx 3.5355
+    \end{align*}
+
+    Dado que $np = 15 \ge 5$ y $nq = 75 \ge 5$, la distribución normal proporciona una buena aproximación. Aplicando la corrección por continuidad para el valor discreto $X = 15$, evaluamos el intervalo $14.5 \le X \le 15.5$:
+    \begin{equation*}
+      P(X = 15) \approx P(14.5 \le X \le 15.5) = P\left( \frac{14.5 - 15}{3.5355} \le Z \le \frac{15.5 - 15}{3.5355} \right)
+    \end{equation*}
+
+    Calculamos los valores estandarizados $z$:
+    \begin{align*}
+      z_1 &= \frac{14.5 - 15}{3.5355} = \frac{-0.5}{3.5355} \approx -0.1414 \\[8pt]
+      z_2 &= \frac{15.5 - 15}{3.5355} = \frac{0.5}{3.5355} \approx 0.1414
+    \end{align*}
+
+    Utilizando la función de distribución acumulada normal estándar $\Phi(z)$ (o tablas de áreas bajo la curva normal):
+    \begin{align*}
+      P(-0.1414 \le Z \le 0.1414) &= \Phi(0.1414) - \Phi(-0.1414) \\[6pt]
+                              &= 2\Phi(0.1414) - 1 \\[6pt]
+                              &\approx 2(0.5562) - 1 = 0.1124
+    \end{align*}
+  \end{itemize}
+
 \item A manufacturer has found from experience that 3 per cent of his
   product is rejected because of flaws. A new lot of 800 units comes
   up for inspection.
@@ -300,6 +696,46 @@
   \item What is the approximate probability that less than 30 units
     will be rejected?
   \end{enumerate}
+
+  \textbf{Solución:}
+
+  Sea $X$ la variable aleatoria que representa el número de unidades rechazadas en el lote de $n = 800$ unidades. Dado que la probabilidad de que una unidad individual sea rechazada por defectos es constante e igual a $p = 0.03$, y asumiendo independencia entre las unidades del lote, $X$ sigue una distribución binomial:
+  \begin{equation*}
+    X \sim \text{Binomial}(n = 800, p = 0.03)
+  \end{equation*}
+  donde la probabilidad de que una unidad no sea rechazada es $q = 1 - p = 0.97$.
+
+  \begin{enumerate}
+  \item \textbf{Número esperado de unidades rechazadas:}
+
+    El valor esperado (media) de una variable aleatoria binomial está dado por:
+    \begin{equation*}
+      \mu = E[X] = np = 800 \times 0.03 = 24
+    \end{equation*}
+    Por lo tanto, se espera razonablemente que sean rechazadas $24$ unidades.
+
+  \item \textbf{Probabilidad aproximada de que se rechacen menos de 30 unidades:}
+
+    Dado que $n = 800$ es grande, y tanto $np = 24 \ge 5$ como $nq = 800 \times 0.97 = 776 \ge 5$, podemos aproximar la distribución binomial mediante una distribución normal con media $\mu = 24$ y desviación estándar $\sigma$:
+    \begin{equation*}
+      \sigma = \sqrt{npq} = \sqrt{800 \times 0.03 \times 0.97} = \sqrt{23.28} \approx 4.8249
+    \end{equation*}
+
+    Buscamos la probabilidad $P(X < 30)$. Al tratarse de una variable discreta, $X < 30$ es equivalente a $X \le 29$. Aplicando la corrección por continuidad, evaluamos $P(X \le 29.5)$:
+    \begin{align*}
+      P(X < 30) = P(X \le 29) &\approx P\left( Z \le \frac{29.5 - 24}{4.8249} \right) \\[8pt]
+                            &= P\left( Z \le \frac{5.5}{4.8249} \right) \\[8pt]
+                            &\approx P(Z \le 1.14)
+    \end{align*}
+
+    Consultando las tablas de la distribución normal estándar $\Phi(z)$ para $z = 1.14$:
+    \begin{equation*}
+      \Phi(1.14) \approx 0.8729
+    \end{equation*}
+
+    Por lo tanto, la probabilidad aproximada de que se rechacen menos de 30 unidades es $0.8729$ (o $87.29\%$).
+  \end{enumerate}
+
 \item If you wished to estimate the proportion of Republicans in a
   certain district and wanted your estimate to be correct within .02
   unit with a probability of .90, how large a sample should you take
@@ -307,45 +743,396 @@
   \item If you know that the true proportion is near .4?
   \item If you have no idea what the true proportion is?
   \end{enumerate}
-\item For $ n = 12 $ and $ p = \dfrac{1}{4} $, plot on the same piece
-  of graph paper
+
+  \textbf{Solución:}
+
+  Para estimar una proporción poblacional $p$ mediante la proporción muestral $\hat{p}$, utilizamos la aproximación normal (válida para muestras grandes). El margen de error $E$ asociado a un nivel de confianza de $1 - \alpha$ está dado por:
+  \begin{equation*}
+    E = z_{\alpha/2} \sqrt{\frac{p(1 - p)}{n}}
+  \end{equation*}
+
+  Despejando el tamaño de muestra $n$, obtenemos la fórmula general:
+  \begin{equation*}
+    n = \left( \frac{z_{\alpha/2}}{E} \right)^2 p(1 - p)
+  \end{equation*}
+
+  De acuerdo con los datos del problema:
+  \begin{itemize}
+  \item Margen de error máximo deseado: $E = 0.02$
+  \item Nivel de confianza (probabilidad): $1 - \alpha = 0.90 \implies \alpha = 0.10 \implies \dfrac{\alpha}{2} = 0.05$
+  \end{itemize}
+
+  Buscando en las tablas de la distribución normal estándar el valor crítico $z_{0.05}$ tal que $P(Z \le z_{0.05}) = 0.95$:
+  \begin{equation*}
+    z_{0.05} \approx 1.645
+  \end{equation*}
+
   \begin{enumerate}
-  \item The binomial histogram
-  \item The Poisson histogram
-  \item The fitted normal curve by ordinates.
-  \end{enumerate}
-  Note the extent to which (b) and (c) approximate the binomial.
-\item F is a binomial function to the following data on the number of
-  seed germinating among 10 seeds on damp filter paper for 80 sets of
-  seeds.\\
-  \noindent
-  \resizebox{\linewidth}{!}{%
-  \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
-  $ x $ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
-  \hline
-  $ f $ & 6 & 20 & 28 & 12 & 8 & 6 & 0 & 0 & 0 & 0 & 0
-  \end{tabular}}
-\item Work problem 73 if ther are no replacements of the drawn balls.
-\item Given $ f(x) = x e^{-\dfrac{x^2}{2}}, x \ge 0 $, find the
-  frequency function of the variable
-  \begin{enumerate}
-  \item $ y = x + 1 $
-  \item $ y = x^2 $
-  \item $ y = \log_e x $
-  \end{enumerate}
-\item Given that $ x $ has the continuous distribution function
-  $ F(x) $, find expressions for the distribution functions of the
-  variables
-  \begin{enumerate}
-  \item $ y = e^x $
-  \item $ y = \log x $
-  \item $ y = F(x) $
-  \end{enumerate}
-\item In problem 88 use the normal approximation to find an expression
-  for the power function.
-  
+  \item \textbf{Si se sabe que la proporción verdadera está cerca de $0.4$ ($p = 0.4$):}
+
+    Sustituimos $p = 0.4$, $q = 1 - p = 0.6$, $E = 0.02$ y $z_{0.05} = 1.645$ en la fórmula de tamaño de muestra:
+    \begin{align*}
+      n &= \left( \frac{1.645}{0.02} \right)^2 (0.4)(0.6) \\[8pt]
+        &= (82.25)^2 (0.24) \\[8pt]
+        &= 6765.0625 \times 0.24 \\[8pt]
+        &= 1623.615
+    \end{align*}
+
+    Redondeando siempre hacia arriba al entero inmediato superior para garantizar el margen de error requerido, se necesita una muestra de $n = 1624$ personas.
+
+  \item \textbf{Si no se tiene idea de cuál es la proporción verdadera:}
+
+    Cuando se desconoce $p$, se adopta el criterio más conservador maximizando el producto $p(1 - p)$. Derivando respecto a $p$ e igualando a cero:
+    \begin{equation*}
+      \frac{d}{dp}\left[ p(1 - p) \right] = 1 - 2p = 0 \implies p = 0.5
+    \end{equation*}
+
+    Este valor produce el tamaño de muestra máximo posible para el margen de error y confianza fijados.
+    \begin{align*}
+        n &= \left( \frac{1.645}{0.02} \right)^2 (0.5)(0.5) \\[8pt]
+        &= (82.25)^2 (0.25) \\[8pt]
+        &= 6765.0625 \times 0.25 \\[8pt]
+        &= 1691.2656
+    \end{align*}
+
+    Redondeando hacia arriba al entero inmediato superior, se requiere una muestra de $n = 1692$ personas.
 \end{enumerate}
-  
-\bibliography{biblio}
+
+  \item Fit a binomial function to the following data on the number of
+    seed germinating among 10 seeds on damp filter paper for 80 sets of
+    seeds.\\
+    \noindent
+    \resizebox{\linewidth}{!}{%
+      \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
+        $ x $ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+        \hline
+        $ f $ & 6 & 20 & 28 & 12 & 8 & 6 & 0 & 0 & 0 & 0 & 0
+      \end{tabular}}
+
+    \textbf{Solución:}
+
+    Sea $X$ la variable aleatoria que representa el número de semillas que germinan de un total de $n = 10$ semillas por conjunto, observada en $N = 80$ conjuntos. Para ajustar una distribución binomial $X \sim \text{Binomial}(n = 10, p)$ a los datos observados, primero debemos estimar el parámetro $p$ a partir de la media muestral $\bar{x}$.
+
+    1. Estimación del parámetro $p$
+
+    Calculamos la suma total de frecuencias $N$ y la suma ponderada $\sum x_i f_i$:
+    \begin{align*}
+      N &= \sum_{i=0}^{10} f_i = 6 + 20 + 28 + 12 + 8 + 6 + 0 + 0 + 0 + 0 + 0 = 80 \\[8pt]
+      \sum_{i=0}^{10} x_i f_i &= 0(6) + 1(20) + 2(28) + 3(12) + 4(8) + 5(6) + \sum_{x=6}^{10} x(0) \\[6pt]
+        &= 0 + 20 + 56 + 36 + 32 + 30 = 174
+    \end{align*}
+
+    La media muestral $\bar{x}$ es:
+    \begin{equation*}
+      \bar{x} = \frac{\sum x_i f_i}{N} = \frac{174}{80} = 2.175
+    \end{equation*}
+
+    Igualando la media teórica de la distribución binomial ($\mu = np$) con la media muestral ($\bar{x}$), obtenemos la estimación de máxima verosimilitud (y de momentos) $\hat{p}$:
+    \begin{equation*}
+      n\hat{p} = \bar{x} \implies 10\hat{p} = 2.175 \implies \hat{p} = 0.2175
+    \end{equation*}
+
+    Por lo tanto, la probabilidad de que una semilla no germine es $\hat{q} = 1 - \hat{p} = 1 - 0.2175 = 0.7825$.
+
+    2. Función Binomial Ajustada
+
+    La función de masa de probabilidad ajustada para $x = 0, 1, 2, \dots, 10$ está dada por:
+    \begin{equation*}
+      P(X = x) = \binom{10}{x} (0.2175)^x (0.7825)^{10-x}
+    \end{equation*}
+
+    Las frecuencias teóricas esperadas $F_e(x)$ para los $N = 80$ conjuntos de semillas se obtienen multiplicando cada probabilidad por el número total de observaciones:
+    \begin{equation*}
+      F_e(x) = N \cdot P(X = x) = 80 \binom{10}{x} (0.2175)^x (0.7825)^{10-x}
+    \end{equation*}
+
+    Utilizando la relación de recurrencia binomial $P(X = x+1) = \dfrac{(n-x)\hat{p}}{(x+1)\hat{q}} P(X = x) = \dfrac{10-x}{x+1}\left(\dfrac{0.2175}{0.7825}\right) P(X = x)$ a partir de $P(X = 0) = (0.7825)^{10} \approx 0.08605$, calculamos las probabilidades y frecuencias esperadas para cada valor de $x$:
+
+    \begin{center}
+      \begin{tabularx}{0.95\linewidth}{|c|X|X|X|}
+        \hline
+        \textbf{Semillas ($x$)} & \textbf{Frecuencia Observada ($f_o$)} & \textbf{Probabilidad Binomial $P(X=x)$} & \textbf{Frecuencia Esperada ($F_e = 80 P(X=x)$)} \\
+        \hline
+        0 & 6 & $0.0861$ & $6.88$ \\
+        \hline
+        1 & 20 & $0.2392$ & $19.14$ \\
+        \hline
+        2 & 28 & $0.2992$ & $23.94$ \\
+        \hline
+        3 & 12 & $0.2218$ & $17.74$ \\
+        \hline
+        4 & 8 & $0.1079$ & $8.63$ \\
+        \hline
+        5 & 6 & $0.0360$ & $2.88$ \\
+        \hline
+        6 & 0 & $0.0083$ & $0.67$ \\
+        \hline
+        7 & 0 & $0.0013$ & $0.11$ \\
+        \hline
+        8 & 0 & $0.0001$ & $0.01$ \\
+        \hline
+        9 & 0 & $< 0.0001$ & $0.00$ \\
+        \hline
+        10 & 0 & $< 0.0001$ & $0.00$ \\
+        \hline
+        \textbf{Total} & \textbf{80} & \textbf{1.0000} & \textbf{80.00} \\
+        \hline
+      \end{tabularx}
+    \end{center}
+
+  \item Work problem 73 if there are no replacements of the drawn balls.
+
+    \textbf{Solución:}
+
+    La bolsa contiene un total de $N = 2 + 3 + 4 = 9$ bolas. Dado que se extraen $n = 4$ bolas de manera sucesiva \textbf{con reemplazo}, cada extracción constituye un ensayo independiente y las probabilidades de obtener cada color permanecen constantes a lo largo de todo el experimento:
+
+    \begin{itemize}
+    \item Probabilidad de extraer una bola roja ($R$):
+      \begin{equation*}
+        p_1 = \frac{2}{9}
+      \end{equation*}
+    \item Probabilidad de extraer una bola verde ($V$):
+      \begin{equation*}
+        p_2 = \frac{3}{9} = \frac{1}{3}
+      \end{equation*}
+    \item Probabilidad de extraer una bola negra ($N$):
+      \begin{equation*}
+        p_3 = \frac{4}{9}
+      \end{equation*}
+    \end{itemize}
+
+    Sean $X_1$, $X_2$ y $X_3$ las variables aleatorias que representan el número de bolas rojas, verdes y negras obtenidas en las $n = 4$ extracciones, respectivamente. El vector aleatorio $(X_1, X_2, X_3)$ sigue una distribución multinomial con función de masa de probabilidad:
+    \begin{equation*}
+      P(X_1 = x_1, X_2 = x_2, X_3 = x_3) = \frac{n!}{x_1! \, x_2! \, x_3!} \, p_1^{x_1} \, p_2^{x_2} \, p_3^{x_3}
+    \end{equation*}
+
+    Buscamos la probabilidad de obtener $x_1 = 1$ bola roja, $x_2 = 1$ bola verde y $x_3 = 2$ bolas negras:
+    \begin{align*}
+      P(X_1 = 1, X_2 = 1, X_3 = 2) &= \frac{4!}{1! \, 1! \, 2!} \left(\frac{2}{9}\right)^1 \left(\frac{3}{9}\right)^1 \left(\frac{4}{9}\right)^2 \\[10pt]
+                                   &= \frac{24}{1 \cdot 1 \cdot 2} \cdot \frac{2}{9} \cdot \frac{3}{9} \cdot \frac{16}{81} \\[10pt]
+                                   &= 12 \cdot \frac{96}{6561} \\[10pt]
+                                   &= \frac{1152}{6561}
+    \end{align*}
+
+    Simplificando la fracción dividiendo el numerador y el denominador entre $9$:
+    \begin{equation*}
+      P(X_1 = 1, X_2 = 1, X_3 = 2) = \frac{128}{729} \approx 0.1756
+    \end{equation*}
+
+    Por lo tanto, la probabilidad de obtener 1 bola roja, 1 verde y 2 negras es $\dfrac{128}{729}$ (o aproximadamente $17.56\%$).
+
+  \item Given $ f(x) = x e^{-\dfrac{x^2}{2}}, x \ge 0 $, find the
+    frequency function of the variable
+    \begin{enumerate}
+    \item $ y = x + 1 $
+    \item $ y = x^2 $
+    \item $ y = \log_e x $
+    \end{enumerate}
+
+    \textbf{Solución:}
+
+    Dada la función de densidad de probabilidad de la variable aleatoria continua $X$:
+    \begin{equation*}
+      f_X(x) = \begin{cases} 
+        x e^{-\frac{x^2}{2}}, & \text{si } x \ge 0 \\ 
+        0, & \text{en otro caso} 
+      \end{cases}
+    \end{equation*}
+
+    Para encontrar la función de densidad $g(y)$ de una transformación estrictamente monótona $y = u(x)$, utilizamos el método del jacobiano:
+    \begin{equation*}
+      g(y) = f_X\left(u^{-1}(y)\right) \left| \frac{dx}{dy} \right|
+    \end{equation*}
+    donde $x = u^{-1}(y)$ es la transformación inversa, y el soporte de $Y$ se determina transformando el intervalo $x \ge 0$.
+
+    \begin{enumerate}
+    \item \textbf{Para $y = x + 1$:}
+
+      \begin{itemize}
+      \item \textbf{Soporte de $Y$:} Dado que $x \ge 0$, al sumar $1$ a ambos lados obtenemos $y \ge 1$.
+      \item \textbf{Transformación inversa y derivada:}
+        \begin{equation*}
+          x = y - 1 \implies \frac{dx}{dy} = 1
+        \end{equation*}
+      \item \textbf{Función de densidad $g(y)$:} Sustituyendo en la fórmula de cambio de variable:
+        \begin{align*}
+          g(y) &= f_X(y - 1) \cdot |1| \\[6pt]
+               &= (y - 1) e^{-\frac{(y - 1)^2}{2}}, \quad \text{para } y \ge 1
+        \end{align*}
+      \end{itemize}
+
+    \item \textbf{Para $y = x^2$:}
+
+      \begin{itemize}
+      \item \textbf{Soporte de $Y$:} Como $x \ge 0$, el cuadrado satisface $y \ge 0$.
+      \item \textbf{Transformación inversa y derivada:} Dado que $x \ge 0$, tomamos la raíz cuadrada positiva:
+        \begin{equation*}
+          x = \sqrt{y} = y^{1/2} \implies \frac{dx}{dy} = \frac{1}{2\sqrt{y}}, \quad (y > 0)
+        \end{equation*}
+      \item \textbf{Función de densidad $g(y)$:} Sustituyendo en la expresión:
+        \begin{align*}
+          g(y) &= f_X(\sqrt{y}) \cdot \left| \frac{1}{2\sqrt{y}} \right| \\[8pt]
+               &= \left( \sqrt{y} \, e^{-\frac{(\sqrt{y})^2}{2}} \right) \cdot \frac{1}{2\sqrt{y}} \\[8pt]
+               &= \frac{1}{2} e^{-\frac{y}{2}}, \quad \text{para } y \ge 0
+        \end{align*}
+      \end{itemize}
+
+    \item \textbf{Para $y = \log_e x = \ln x$:}
+
+      \begin{itemize}
+      \item \textbf{Soporte de $Y$:} Para $x > 0$ (el punto $x = 0$ tiene probabilidad cero en una distribución continua), cuando $x \to 0^+$, $y \to -\infty$; cuando $x \to \infty$, $y \to \infty$. Por lo tanto, $-\infty < y < \infty$.
+      \item \textbf{Transformación inversa y derivada:}
+        \begin{equation*}
+          x = e^y \implies \frac{dx}{dy} = e^y
+        \end{equation*}
+      \item \textbf{Función de densidad $g(y)$:} Sustituyendo en la fórmula:
+        \begin{align*}
+          g(y) &= f_X(e^y) \cdot |e^y| \\[8pt]
+               &= \left( e^y \, e^{-\frac{(e^y)^2}{2}} \right) \cdot e^y \\[8pt]
+               &= e^{2y - \frac{1}{2}e^{2y}}, \quad \text{para } -\infty < y < \infty
+        \end{align*}
+      \end{itemize}
+    \end{enumerate}
+
+  \item Given that $ x $ has the continuous distribution function
+    $ F(x) $, find expressions for the distribution functions of the
+    variables
+    \begin{enumerate}
+    \item $ y = e^x $
+    \item $ y = \log x $
+    \item $ y = F(x) $
+    \end{enumerate}
+
+    \textbf{Solución:}
+
+    Sea $F_X(x) = P(X \le x)$ la función de distribución acumulada (FDA) continua de la variable aleatoria $X$. Para hallar la función de distribución acumulada $G(y) = P(Y \le y)$ de una transformación $Y = u(X)$, expresamos el evento $\{Y \le y\}$ en términos de la variable original $X$.
+
+    \begin{enumerate}
+    \item \textbf{Para $y = e^x$:}
+
+      Dado que la función exponencial $e^x$ es estrictamente positiva para todo $x \in \mathbb{R}$, tenemos que $Y > 0$.
+      \begin{itemize}
+      \item Si $y \le 0$, el evento $\{e^X \le y\}$ es imposible, por lo que $G(y) = 0$.
+      \item Si $y > 0$, como la función logaritmo natural es estrictamente creciente, podemos aplicar $\ln(\cdot)$ a ambos lados de la desigualdad:
+        \begin{align*}
+          G(y) &= P(Y \le y) \\[6pt]
+               &= P(e^X \le y) \\[6pt]
+               &= P(X \le \ln y) \\[6pt]
+               &= F(\ln y)
+        \end{align*}
+      \end{itemize}
+      Por lo tanto, la función de distribución de $Y = e^x$ es:
+      \begin{equation*}
+        G(y) = \begin{cases} 
+          0, & \text{si } y \le 0 \\ 
+          F(\ln y), & \text{si } y > 0 
+        \end{cases}
+      \end{equation*}
+
+    \item \textbf{Para $y = \log x$:}
+
+      Dado que $y = \ln x$ toma valores en todo $(-\infty, \infty)$ para $x > 0$, y su función inversa $e^y$ es estrictamente creciente para todo $y \in \mathbb{R}$:
+      \begin{align*}
+        G(y) &= P(Y \le y) \\[6pt]
+             &= P(\ln X \le y) \\[6pt]
+             &= P(X \le e^y) \\[6pt]
+             &= F(e^y), \quad \text{para } -\infty < y < \infty
+      \end{align*}
+
+    \item \textbf{Para $y = F(x)$ (Transformación Integral de Probabilidad):}
+
+      Dado que $F(x)$ es una función de distribución acumulada, sus valores están acotados en el intervalo $[0, 1]$, es decir, $0 \le Y \le 1$.
+      \begin{itemize}
+      \item Si $y < 0$, entonces $G(y) = P(F(X) \le y) = 0$.
+      \item Si $y \ge 1$, entonces $G(y) = P(F(X) \le y) = 1$.
+      \item Si $0 \le y < 1$, dado que $F(x)$ es continua, existe al menos un valor $x_0$ (definido formalmente mediante la función cuantil o inversa generalizada $x_0 = F^{-1}(y) = \inf\{x : F(x) \ge y\}$) tal que $F(x_0) = y$. Debido a que $F$ es monótona no decreciente y continua (lo que implica $P(X = x_0) = 0$):
+        \begin{align*}
+          G(y) &= P(Y \le y) \\[6pt]
+               &= P(F(X) \le y) \\[6pt]
+               &= P(F(X) \le F(x_0)) \\[6pt]
+               &= P(X \le x_0) \\[6pt]
+               &= F(x_0) = y
+        \end{align*}
+      \end{itemize}
+      Por lo tanto, la función de distribución de $Y = F(x)$ es:
+      \begin{equation*}
+        G(y) = \begin{cases} 
+          0, & \text{si } y < 0 \\ 
+          y, & \text{si } 0 \le y \le 1 \\ 
+          1, & \text{si } y > 1 
+        \end{cases}
+      \end{equation*}
+      Esto demuestra el teorema de la \textit{transformación integral de probabilidad}: $Y = F(X)$ sigue una distribución $\text{Uniforme}(0, 1)$.
+    \end{enumerate}
+
+  \item In problem 88 use the normal approximation to find an expression
+    for the power function.
+
+    \textbf{Solución:}
+
+    Sea $X$ la variable aleatoria que representa el número de éxitos obtenidos en $n = 100$ ensayos independientes, donde $p$ es la probabilidad real de éxito en cada ensayo. Así:
+    \begin{equation*}
+      X \sim \text{Binomial}(n = 100, p)
+    \end{equation*}
+
+    Deseamos contrastar la hipótesis nula $H_0: p = 0.4$ frente a la hipótesis alternativa unilateral $H_1: p > 0.4$. La región crítica (región de rechazo de $H_0$) está dada por $X > 48$. Dado que $X$ es una variable aleatoria discreta, el evento $X > 48$ es equivalente a $X \ge 49$.
+
+    Definición de la Función Potencia
+
+    La función potencia $\pi(p)$ (también denotada como $P(p)$ o $1 - \beta(p)$) se define como la probabilidad de rechazar la hipótesis nula $H_0$ en función del verdadero valor del parámetro $p$:
+    \begin{equation*}
+      \pi(p) = P(\text{Rechazar } H_0 \mid p) = P(X > 48 \mid p) = P(X \ge 49 \mid p)
+    \end{equation*}
+
+    Aproximación mediante la Distribución Normal
+
+    Para un valor dado de $p \in (0, 1)$, la distribución binomial tiene media y desviación estándar:
+    \begin{align*}
+      \mu(p) &= np = 100p \\[6pt]
+      \sigma(p) &= \sqrt{np(1 - p)} = \sqrt{100p(1 - p)} = 10\sqrt{p(1 - p)}
+    \end{align*}
+
+    Aplicando la corrección por continuidad a la variable discreta $X \ge 49$, evaluamos la probabilidad continua $P(X \ge 48.5)$ y estandarizamos la variable:
+    \begin{align*}
+      \pi(p) &= P(X \ge 49 \mid p) \\[8pt]
+           &\approx P\left( Z \ge \frac{48.5 - 100p}{10\sqrt{p(1 - p)}} \right) \\[8pt]
+           &= 1 - \Phi\left( \frac{48.5 - 100p}{10\sqrt{p(1 - p)}} \right)
+    \end{align*}
+    donde $Z \sim N(0, 1)$ es una variable aleatoria normal estándar y $\Phi(z) = \displaystyle\int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}} e^{-t^2/2} \, dt$ denota su función de distribución acumulada.
+
+    De forma equivalente, aprovechando la simetría de la distribución normal estándar ($1 - \Phi(z) = \Phi(-z)$), la función potencia también puede escribirse como:
+    \begin{equation*}
+      \pi(p) = \Phi\left( \frac{100p - 48.5}{10\sqrt{p(1 - p)}} \right)
+    \end{equation*}
+    o expresada explícitamente en forma integral:
+    \begin{equation*}
+      \pi(p) = \frac{1}{\sqrt{2\pi}} \int_{\frac{48.5 - 100p}{10\sqrt{p(1 - p)}}}^{\infty} e^{-z^2/2} \, dz
+    \end{equation*}
+
+    Evaluación en Puntos de Interés (Nivel de Significancia y Alternativas)
+
+    A modo de verificación, podemos evaluar la expresión obtenida para el nivel de significancia $\alpha = \pi(0.4)$ y algunos valores bajo $H_1$ ($p > 0.4$):
+
+    \begin{center}
+      \begin{tabularx}{0.9\linewidth}{|c|c|X|}
+        \hline
+        \textbf{Proporción ($p$)} & \textbf{Valor estandarizado ($z$)} & \textbf{Potencia $\pi(p) \approx P(Z \ge z)$} \\
+        \hline
+        $0.40$ ($H_0$) & $\dfrac{48.5 - 40}{10\sqrt{0.24}} \approx 1.735$ & $\alpha = 1 - \Phi(1.735) \approx 0.0414$ \\
+        \hline
+        $0.45$ & $\dfrac{48.5 - 45}{10\sqrt{0.2475}} \approx 0.704$ & $1 - \Phi(0.704) \approx 0.2407$ \\
+        \hline
+        $0.50$ & $\dfrac{48.5 - 50}{10\sqrt{0.25}} = -0.300$ & $1 - \Phi(-0.300) \approx 0.6179$ \\
+        \hline
+        $0.60$ & $\dfrac{48.5 - 60}{10\sqrt{0.24}} \approx -2.347$ & $1 - \Phi(-2.347) \approx 0.9905$ \\
+        \hline
+      \end{tabularx}
+    \end{center}
+    
+  \end{enumerate}
+
+\end{enumerate}
+
+  \bibliography{biblio}
 \end{document}
 
