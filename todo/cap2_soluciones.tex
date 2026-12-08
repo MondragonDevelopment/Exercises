@@ -1,0 +1,330 @@
+\section{Problemas capitulo 2}
+\begin{enumerate}
+	\item A die has 2 of its sides painted red, 2 black, and 2 yellow. If the die is rolled twice, describe a 2-dimensional sample space for the experiment. What probabilities would you assign to the various sample points?
+	      \begin{solution}
+		      Con $r\rightarrow$ red, $b\rightarrow$ black y $y\rightarrow$ yellow, el espacio muestral es:
+
+		      \[ S = \{rr, rb, ry, br, bb, by, yr, yb, yy\} \]
+
+		      La probabilidad de cada elemento del espacio muestral es $p_i = \frac{1}{9}$.
+	      \end{solution}
+
+	\item A coin is tossed 3 times. Describe a 1-dimensional sample space for the experiment. What probabilities would you assign to the various sample points?
+	      \begin{solution}
+		      Sea $x$ el número de caras obtenidas en los 3 lanzamientos. El espacio muestral unidimensional es:
+
+		      \[ S = \{0, 1, 2, 3\} \]
+
+		      Las probabilidades asignadas a los puntos muestrales son: $p_0 = \frac{1}{8}$, $p_1 = \frac{3}{8}$, $p_2 = \frac{3}{8}$, $p_3 = \frac{1}{8}$.
+	      \end{solution}
+
+	\item If the die in problem I is rolled until a red side comes up, describe a sample Space for the experiment. What probabilities would you assign to the various sample points?
+	      \begin{solution}
+		      Sea $x$ el número de lanzamientos hasta obtener la primera cara roja (o la secuencia $N^{x-1}r$ donde $N$ indica no rojo y $r$ rojo):
+
+		      \[ S = \{1, 2, 3, 4, \dots\} \]
+
+		      La probabilidad asignada a cada punto muestral $x$ es:
+		      \[ p_x = \left(\frac{2}{3}\right)^{x-1} \left(\frac{1}{3}\right), \quad x = 1, 2, 3, \dots \]
+	      \end{solution}
+
+	\item A box contains 3 White and 2 black balls. One ball is to be drawn from it. Describe a sample space and assign probabilities to the sample points when (a) the balls are also numbered (b) like colored balls cannot be distinguished.
+	      \begin{solution}[a)]
+		      $S = \{w_1, w_2, w_3, b_1, b_2\}$ con $p_i = \frac{1}{5}$ para todo $i$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $S = \{w, b\}$ con $p_w = \frac{3}{5}$ y $p_b = \frac{2}{5}$.
+	      \end{solution}
+
+	\item A box contains 2 white and 2 black balls. Two balls are to be drawn from the box. Describe a 2-dimensional sample space and assign probabilities to the sample points when (a) the balls are also numbered (b) like colored balls cannot be distinguished.
+	      \begin{solution}[a)]
+		      Para extracción secuencial sin reemplazo entre $w_1, w_2, b_1, b_2$:
+		      \[ S = \{w_1w_2, w_1b_1, w_1b_2, w_2w_1, w_2b_1, w_2b_2, b_1w_1, b_1w_2, b_1b_1, b_2w_1, b_2w_2, b_2b_1\} \]
+		      con $p_i = \frac{1}{12}$ para cada par.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $S = \{ww, wb, bw, bb\}$ con $p_{ww} = \frac{1}{6}$, $p_{wb} = \frac{1}{3}$, $p_{bw} = \frac{1}{3}$, $p_{bb} = \frac{1}{6}$.
+	      \end{solution}
+
+	\item A bag contains 3 white and 1 black ball. Two balls are to be drawn from it. Describe a 2-dimensional sample space consisting of 4 points based on color and draw and assign probabilities to the sample points. Would 3 points have sufficed?
+	      \begin{solution}
+		      $S = \{ww, wb, bw, bb\}$ con $p_{ww} = \frac{1}{2}$, $p_{wb} = \frac{1}{4}$, $p_{bw} = \frac{1}{4}$ y $p_{bb} = 0$.
+
+		      Sí, 3 puntos habrían bastado ($S'=\{ww, wb, bw\}$), pues $bb$ es un evento imposible ($p_{bb}=0$).
+	      \end{solution}
+
+	\item Two balls are drawn from an urn containing 2 White, 3 black, and 4 green balls. (a) What is the probability that the first is white and the second is black? (b) What is this probability if the first ball is replaced before the second drawing?
+	      \begin{solution}[a)]
+		      Sin reemplazo: $P(W_1 \cap B_2) = \frac{2}{9} \times \frac{3}{8} = \frac{1}{12}$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Con reemplazo: $P(W_1 \cap B_2) = \frac{2}{9} \times \frac{3}{9} = \frac{2}{27}$.
+	      \end{solution}
+
+	\item One urn contains 2 white and 2 black balls; a second urn contains 2 white and 4 black balls. (a) If I ball is chosen from each urn, what is the probability that they Will be the same color? (b) If an urn is selected by chance and I ball is drawn from it, what is the probability that it Will be a white ball? (c) If an urn is selected by chance and 2 balls are drawn from it, what is the probability that they Will be the same color?
+	      \begin{solution}[a)]
+		      $P(\text{mismo color}) = P(W_1 W_2) + P(B_1 B_2) = \frac{2}{4} \cdot \frac{2}{6} + \frac{2}{4} \cdot \frac{4}{6} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2}$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $P(W) = \frac{1}{2}\left(\frac{2}{4}\right) + \frac{1}{2}\left(\frac{2}{6}\right) = \frac{1}{4} + \frac{1}{6} = \frac{5}{12}$.
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $P(\text{mismo color}) = \frac{1}{2} \left( \frac{\binom{2}{2}+\binom{2}{2}}{\binom{4}{2}} \right) + \frac{1}{2} \left( \frac{\binom{2}{2}+\binom{4}{2}}{\binom{6}{2}} \right) = \frac{1}{2}\left(\frac{1}{3}\right) + \frac{1}{2}\left(\frac{7}{15}\right) = \frac{2}{5}$.
+	      \end{solution}
+
+	\item Compare the chances of rolling a 4 with I die and rolling a total of 8 with 2 dice.
+	      \begin{solution}
+		      Con 1 dado: $P(4) = \frac{1}{6} = \frac{6}{36}$.
+
+		      Con 2 dados: obtener una suma de 8 ocurre en 5 de 36 casos:
+
+		      $(2,6),(3,5),(4,4),(5,3),(6,2) \implies P(\text{suma } 8) = \frac{5}{36}$.
+
+		      Es más probable obtener un 4 con 1 dado que una suma de 8 con 2 dados ($1/6 > 5/36$).
+	      \end{solution}
+
+	\item If 6 dice are rolled, what is the probability that each of the numbers I through 6 Will occur?
+	      \begin{solution}
+		      $P = \frac{6!}{6^6} = \frac{720}{46656} = \frac{5}{324} \approx 0.01543$.
+	      \end{solution}
+
+	\item Assuming that the ratio of male children is 1/2, find the probability that in a family of 6 children (a) all children Will be of the same sex; (b) the 4 oldest children Will be boys and the 2 youngest Will be girls; (c) exactly half the children Will be boys.
+	      \begin{solution}[a)]
+		      $P(\text{mismo sexo}) = \left(\frac{1}{2}\right)^6 + \left(\frac{1}{2}\right)^6 = \frac{2}{64} = \frac{1}{32}$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $P(\text{BBBBGG}) = \left(\frac{1}{2}\right)^6 = \frac{1}{64}$.
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $P(3\text{ niños}) = \binom{6}{3}\left(\frac{1}{2}\right)^6 = \frac{20}{64} = \frac{5}{16}$.
+	      \end{solution}
+
+	\item Successive drawings of a card from an ordinary deck are made with replacement each time. How many drawings are necessary before the probability is at least 1/2 that an ace Will be obtained at least once?
+	      \begin{solution}
+		      Se requiere $1 - \left(\frac{12}{13}\right)^n \ge \frac{1}{2} \implies \left(\frac{12}{13}\right)^n \le \frac{1}{2} \implies n \ge \frac{\ln(1/2)}{\ln(12/13)} \approx 8.66$.
+
+		      Se necesitan $n = 9$ extracciones.
+	      \end{solution}
+
+	\item Two boxes contain I black and 2 white balls and 2 black and I white ball, respectively. One ball is transferred from the first to the second box, after which a ball is drawn from the second box. What is the probability that it is White ?
+	      \begin{solution}
+		      $P(W) = P(W_1)P(W_2|W_1) + P(B_1)P(W_2|B_1) = \left(\frac{2}{3}\right)\left(\frac{2}{4}\right) + \left(\frac{1}{3}\right)\left(\frac{1}{4}\right) = \frac{5}{12}$.
+	      \end{solution}
+
+	\item A coin is tossed. If it comes up heads, a die is thrown and you are paid the number showing in dollars. If it comes up tails, two dice are thrown and you are paid in dollars the sum of the numbers showing. What is the probability that you Will be paid at most four dollars?
+	      \begin{solution}
+		      $P(X \le 4) = P(H)P(D \le 4) + P(T)P(S \le 4) = \frac{1}{2}\left(\frac{4}{6}\right) + \frac{1}{2}\left(\frac{6}{36}\right) = \frac{1}{3} + \frac{1}{12} = \frac{5}{12}$.
+	      \end{solution}
+
+	\item A card is drawn from an ordinary deck. What is the probability that it is a king, given that it is a face card?
+	      \begin{solution}
+		      Hay 12 figuras (J, Q, K de 4 palos) y 4 reyes: $P(K | \text{Figura}) = \frac{4}{12} = \frac{1}{3}$.
+	      \end{solution}
+
+	\item Two dice are rolled. What is the probability that the sum of the faces exceeds 8, given that one (or more) of the faces is a 6?
+	      \begin{solution}
+		      El evento "al menos un 6" consta de 11 resultados. De ellos, 7 suman más de 8: $(6,3),(6,4),(6,5),(6,6),(3,6),(4,6),(5,6)$.
+
+		      $P = \frac{7}{11}$.
+	      \end{solution}
+
+	\item A box contains 2 red tickets numbered I and 2 and 2 green tickets numbered I and 2. If two tickets are drawn from the box, what is the probability that both Will be red, given that one of them is known to be (a) red, (b) red ticket numbered 1
+	      \begin{solution}[a)]
+		      Dado que al menos uno es rojo: $P = \frac{1}{5}$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Dado que uno es el boleto rojo 1 ($R_1$): $P = \frac{1}{3}$.
+	      \end{solution}
+
+	\item A group of businessmen consists of 30 per cent Democrats and 70 percent Republicans. If 20 per cent Of the Democrats and 40 per cent of the Republicans smoke cigars, what is the probability that a cigar-smoking businessman is a Republican ?
+	      \begin{solution}
+		      Por el teorema de Bayes:
+		      \[ P(R|C) = \frac{P(R)P(C|R)}{P(D)P(C|D) + P(R)P(C|R)} = \frac{0.70 \times 0.40}{0.30 \times 0.20 + 0.70 \times 0.40} = \frac{0.28}{0.34} = \frac{14}{17} \approx 0.8235 \]
+	      \end{solution}
+
+	\item A test for detccting cancer which appears promising has been developed. It was found that 98 per cent of the cancer patients in a large hospital reacted positively to the test, whereas only 4 per cent of those not having cancer did so. If 3 per cent of the patients in the hospital have cancer, what is the probability that a patient selected by chance who reacts positively to the test Will actually have cancer?
+	      \begin{solution}
+		      Por el teorema de Bayes:
+		      \[ P(C|+) = \frac{P(C)P(+|C)}{P(C)P(+|C) + P(C^c)P(+|C^c)} = \frac{0.03 \times 0.98}{0.03 \times 0.98 + 0.97 \times 0.04} = \frac{0.0294}{0.0682} = \frac{147}{341} \approx 0.4311 \]
+	      \end{solution}
+
+	\item Each of 3 boxes has 2 drawers. One box contains a gold coin in each drawer, another contains a silver coin in each drawer, and the third contains a gold coin in one drawer and a silver coin in the other. A box is choscn, a drawer is opened and found to contain a gold coin. What is the probability that the coin in the other drawer is silver?
+	      \begin{solution}
+		      Hay 3 monedas de oro en total (2 en la caja GG y 1 en la caja GS). La probabilidad de que provenga de la caja GS (donde el otro cajón tiene plata) es $P = \frac{1}{3}$.
+	      \end{solution}
+
+	\item A, B, and C in order toss a coin. The first one to throw a head wins. What are their respective chances of winning? Note that the game may continue indefinitely.
+	      \begin{solution}
+		      Por suma de series geométricas:
+		      $P(A) = \frac{1/2}{1 - 1/8} = \frac{4}{7}$, \quad $P(B) = \frac{1/4}{1 - 1/8} = \frac{2}{7}$, \quad $P(C) = \frac{1/8}{1 - 1/8} = \frac{1}{7}$.
+	      \end{solution}
+
+	\item Fourteen quarters and I five-dollar gold piece are in one purse and 15 quarters are in another purse. Ten coins are taken from the first purse and placed in the second, and then 10 coins are taken from the second and placed in the first. How much money could you expect to get if you chose the first purse? How much if you chose the second purse?
+	      \begin{solution}
+		      La probabilidad de que la moneda de \$5 termine en el primer monedero es $0.6$, y en el segundo es $0.4$. Cada monedero termina con 15 monedas (14 de 25c y la de \$5 con dicha probabilidad, o 15 de 25c).
+
+		      Esperanza del primer monedero: $E_1 = 0.6(\$8.50) + 0.4(\$3.75) = \$6.60$.
+
+			      Esperanza del segundo monedero: $E_2 = 0.4(\$8.50) + 0.6(\$3.75) = \$5.65$.
+	      \end{solution}
+
+	\item If a poker hand of 5 cards is drawn from a deck, what is the probability that it Will contain 2 aces?
+	      \begin{solution}
+		      $P = \frac{\binom{4}{2}\binom{48}{3}}{\binom{52}{5}} = \frac{6 \times 17296}{2598960} = \frac{216}{54145} \approx 0.03993$.
+	      \end{solution}
+
+	\item What is the probability that a bridge hand Will contain 13 cards of the same suit?
+	      \begin{solution}
+		      $P = \frac{4 \cdot \binom{13}{13}}{\binom{52}{13}} = \frac{4}{635\,013\,559\,600} \approx 6.299 \times 10^{-12}$.
+	      \end{solution}
+
+	\item If a box contains 40 good and 10 defective fuses and 10 fuses are selected, what is the probability that all Will be good ?
+	      \begin{solution}
+		      $P = \frac{\binom{40}{10}}{\binom{50}{10}} \approx 0.0825$.
+	      \end{solution}
+
+	\item From a group of 50 people, 3 are to be chosen. Find the probability that none of 10 certain people in the group Will be chosen.
+	      \begin{solution}
+		      $P = \frac{\binom{40}{3}}{\binom{50}{3}} = \frac{9880}{19600} = \frac{247}{490} \approx 0.5041$.
+	      \end{solution}
+
+	\item If the numbers $1, 2, \dots , n$ are arranged in order by chance, what is the probability that the numbers 1 and 2 Will appear next to each other?
+	      \begin{solution}
+		      Considerando el par $(1,2)$ como un único bloque que se puede ordenar de 2 maneras: $P = \frac{2 \cdot (n-1)!}{n!} = \frac{2}{n}$.
+	      \end{solution}
+
+	\item What is the probability that the bridge hands of north and south together contain exactly 3 aces ?
+	      \begin{solution}
+		      $P = \frac{\binom{4}{3}\binom{48}{23}}{\binom{52}{26}} = \frac{208}{833} \approx 0.2497$.
+	      \end{solution}
+
+	\item If a bridge player and his partner have 9 spades between them, what is the probability that the 4 -spades held by their opponents Will be split two and two ?
+	      \begin{solution}
+		      $P = \frac{\binom{4}{2}\binom{22}{11}}{\binom{26}{13}} = \frac{234}{575} \approx 0.4070$.
+	      \end{solution}
+
+	\item What is the probability that of 4 cards drawn from a deck 2 Will be black and 2 red?
+	      \begin{solution}
+		      $P = \frac{\binom{26}{2}\binom{26}{2}}{\binom{52}{4}} = \frac{325}{833} \approx 0.39015$.
+	      \end{solution}
+
+	\item If you hold 3 tickets to a Iottery for which n tickets were sold and 5 prizes are to be given, what is the probability that you Will win at least I prize?
+	      \begin{solution}
+		      $P = 1 - \frac{\binom{n-5}{3}}{\binom{n}{3}} = 1 - \frac{(n-5)(n-6)(n-7)}{n(n-1)(n-2)}$.
+	      \end{solution}
+
+	\item Let $x$ and $y$ denote the respective number of heads obtained in tossing 2 coins twice. Calculate the probability that $y - x$ Will be less than 1.
+	      \begin{solution}
+		      $y - x < 1 \iff y \le x$. Como $P(y = x) = \frac{3}{8}$ y por simetría $P(y < x) = P(y > x) = \frac{5}{16}$:
+
+		      $P(y - x < 1) = P(y \le x) = \frac{5}{16} + \frac{6}{16} = \frac{11}{16} = 0.6875$.
+	      \end{solution}
+
+	\item A tosses 3 coins and B tosses 2 coins, simultaneously. The one with the greater number of heads wins. (a) What is the probability that A Will win? (b) What is this probability if the experiment is repeated whenever a tie occurs?
+	      \begin{solution}[a)]
+		      $P(A \text{ gana}) = P(X > Y) = \frac{7}{32} + \frac{8}{32} + \frac{1}{32} = \frac{16}{32} = \frac{1}{2}$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $P(\text{Empate}) = \frac{10}{32}$, luego $P(B \text{ gana}) = \frac{6}{32}$. Repitiendo hasta desempatar: $P(A \text{ gana} | \text{sin empate}) = \frac{16/32}{16/32 + 6/32} = \frac{8}{11}$.
+	      \end{solution}
+
+	\item A bag contains 1 black ball and 2 White balls. A ball is drawn and replaced by a ball of the opposite color. Then another ball is drawn from the bag. Find the conditional probability that the first ball drawn was White, given that the second ball drawn was white.
+	      \begin{solution}
+		      $P(W_1 | W_2) = \frac{P(W_1 \cap W_2)}{P(W_2)} = \frac{\frac{2}{3} \cdot \frac{1}{3}}{\frac{2}{3} \cdot \frac{1}{3} + \frac{1}{3} \cdot 1} = \frac{2/9}{5/9} = \frac{2}{5}$.
+	      \end{solution}
+
+	\item Find the probability that a poker hand of 5 cards Will contain only black cards, (a) given that it contains at least 3 black cards, (b) given that it contains at least 3 spades.
+	      \begin{solution}[a)]
+		      $P(B=5 | B \ge 3) = \frac{\binom{26}{5}}{\binom{26}{5} + \binom{26}{4}\binom{26}{1} + \binom{26}{3}\binom{26}{2}} = \frac{65780}{1299480} = \frac{11}{217} \approx 0.05069$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $P(\text{todas negras} | S \ge 3) = \frac{\sum_{k=3}^5 \binom{13}{k}\binom{13}{5-k}}{\sum_{k=3}^5 \binom{13}{k}\binom{39}{5-k}} = \frac{32890}{241098} = \frac{16445}{120549} \approx 0.1364$.
+	      \end{solution}
+
+	\item Find the probability that a poker hand (5 cards) contains no card smaller than 7, given that it contains at least I card over 10, where aces are considered as high cards.
+	      \begin{solution}
+		      $P = \frac{\binom{32}{5} - \binom{16}{5}}{\binom{52}{5} - \binom{36}{5}} = \frac{201376 - 4368}{2598960 - 376992} = \frac{197008}{2221968} = \frac{12313}{138873} \approx 0.08866$.
+	      \end{solution}
+
+	\item Three cards are drawn from an ordinary deck. (a) If it is known that the hand contains at least 2 aces, what is the probability that it contains 3 aces? (b) If it is known that the hand contains the 2 red aces, what is the probability that it contains 3 aces?
+	      \begin{solution}[a)]
+		      $P(3 \text{ ases} | \ge 2 \text{ ases}) = \frac{\binom{4}{3}}{\binom{4}{3} + \binom{4}{2}\binom{48}{1}} = \frac{4}{292} = \frac{1}{73} \approx 0.0137$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $P(3 \text{ ases} | \text{2 ases rojos}) = \frac{2}{50} = \frac{1}{25} = 0.04$.
+	      \end{solution}
+
+	\item Show that $\binom{n}{r-1}+\binom{n}{r}=\binom{n+1}{r}$
+	      \begin{solution}
+		      \[ \binom{n}{r-1} + \binom{n}{r} = \frac{n!}{(r-1)!(n-r+1)!} + \frac{n!}{r!(n-r)!} = \frac{n!}{r!(n-r+1)!} [r + (n-r+1)] = \frac{(n+1)!}{r!(n+1-r)!} = \binom{n+1}{r} \]
+	      \end{solution}
+
+	\item Given the discrete frequency function $f (x) = e^{-1}/x!$, $x = 0, 1, 2, \dots$ (a) calculate $P\{x=2\}$; (b) calculate $P\{x<2\}$; and (c) show that $e^{-1}$ is the proper constant for this frequency function.
+	      \begin{solution}[a)]
+		      $P(x=2) = f(2) = \frac{e^{-1}}{2!} = \frac{e^{-1}}{2} \approx 0.1839$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $P(x<2) = f(0) + f(1) = 2 e^{-1} \approx 0.7358$.
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $\sum_{x=0}^{\infty} f(x) = C \sum_{x=0}^{\infty} \frac{1}{x!} = C e = 1 \implies C = e^{-1}$.
+	      \end{solution}
+
+	\item A coin is tossed until a head appears. (a) What is the probability that a head Will first appear on the third toss? (b) What is the probability $f(x)$ that x tosses Will be required to produce a head? (c) Graph the frequency function
+	      \begin{solution}[a)]
+		      $P(X=3) = \left(\frac{1}{2}\right)^3 = \frac{1}{8}$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $f(x) = \left(\frac{1}{2}\right)^x, \quad x = 1, 2, 3, \dots$
+	      \end{solution}
+	      \begin{solution}[c)]
+		      \begin{center}
+			      \includegraphics[width=0.8\textwidth]{fig_prob40.png}
+		      \end{center}
+	      \end{solution}
+
+	\item If the probability is 1/2 that a finesse in bridge Will be successful, (a) what is the probability that 3 out of 5 such finesses Will be successful? (b) What is the probability, f(r), that x out of 5 such finesses Will be successful? (c) Graph the frequency
+	      \begin{solution}[a)]
+		      $P(X=3) = \binom{5}{3}\left(\frac{1}{2}\right)^5 = \frac{10}{32} = \frac{5}{16} = 0.3125$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $f(x) = \binom{5}{x}\left(\frac{1}{2}\right)^5, \quad x = 0, 1, 2, 3, 4, 5$.
+	      \end{solution}
+	      \begin{solution}[c)]
+		      \begin{center}
+			      \includegraphics[width=0.8\textwidth]{fig_prob41.png}
+		      \end{center}
+	      \end{solution}
+
+	\item Graph the distribution function F(x) for the frequency function obtained in problem 40.
+	      \begin{solution}
+		      \begin{center}
+			      \includegraphics[width=0.8\textwidth]{fig_prob42.png}
+		      \end{center}
+		      $F(x) = 1 - \left(\frac{1}{2}\right)^{\lfloor x \rfloor}$ para $x \ge 1$, y $F(x) = 0$ para $x < 1$.
+	      \end{solution}
+
+	\item Graph the distribution function F(x) for the frequency function obtained in problem 41 .
+	      \begin{solution}
+		      \begin{center}
+			      \includegraphics[width=0.8\textwidth]{fig_prob43.png}
+		      \end{center}
+		      $F(x) = \sum_{k=0}^{\lfloor x \rfloor} \binom{5}{k} \left(\frac{1}{2}\right)^5$ para $0 \le x \le 5$.
+	      \end{solution}
+
+	\item Two dice are rolled. Let x be the difference of the face numbers showing, the higher minus the lower. Find the frequency function of x.
+	      \begin{solution}
+		      La función de frecuencia de $x = |D_1 - D_2|$ es $f(x) = \frac{12 - 2x}{36}$ para $x \in \{0, 1, 2, 3, 4, 5\}$:
+
+		      $f(0) = \frac{1}{6}$, $f(1) = \frac{5}{18}$, $f(2) = \frac{2}{9}$, $f(3) = \frac{1}{6}$, $f(4) = \frac{1}{9}$, $f(5) = \frac{1}{18}$.
+	      \end{solution}
+
+	\item A box contains 3 red and 2 black balls. Two balls are drawn from the box. Let a: equal the number of red balls obtained. Find the frequency function of x and also its distribution function.
+	      \begin{solution}
+		      Función de frecuencia:
+		      $f(0) = \frac{1}{10}$, $f(1) = \frac{3}{5}$, $f(2) = \frac{3}{10}$.
+
+		      Función de distribución:
+		      \[ F(x) = \begin{cases} 0 & x < 0 \\ \frac{1}{10} & 0 \le x < 1 \\ \frac{7}{10} & 1 \le x < 2 \\ 1 & x \ge 2 \end{cases} \]
+	      \end{solution}
+\end{enumerate}

@@ -1,0 +1,601 @@
+\section{Problemas capitulo 5}
+\begin{enumerate}
+	\item Calculate the mean and variance for $x$, the face number that comes up when rolling an honest die.
+	      \begin{solution}
+		      Con $x \in \{1,2,3,4,5,6\}$ y $P(X=x) = 1/6$:
+		      $$\mu = E[X] = \frac{1+2+3+4+5+6}{6} = \frac{7}{2} = 3.5$$
+		      $$E[X^2] = \frac{1+4+9+16+25+36}{6} = \frac{91}{6}$$
+		      $$\sigma^2 = E[X^2] - \mu^2 = \frac{91}{6} - \frac{49}{4} = \frac{35}{12} \approx 2.9167$$
+	      \end{solution}
+	\item A die is loaded so that the probability of a given face turning up is proportional to the number on that face. Calculate the mean and variance for $x$, the face number showing.
+	      \begin{solution}
+		      $P(X=x) = c x \implies c \sum_{x=1}^6 x = 21c = 1 \implies c = 1/21$.
+		      $$\mu = \sum_{x=1}^6 x \cdot \frac{x}{21} = \frac{91}{21} = \frac{13}{3} \approx 4.3333$$
+		      $$E[X^2] = \frac{1}{21} \sum_{x=1}^6 x^3 = \frac{441}{21} = 21$$
+		      $$\sigma^2 = 21 - \left(\frac{13}{3}\right)^2 = \frac{20}{9} \approx 2.2222$$
+	      \end{solution}
+	\item Calculate the mean for $x$, the sum of the face numbers that come up when rolling 2 honest dice.
+	      \begin{solution}
+		      Sea $X = X_1 + X_2$. Por linealidad de la esperanza:
+		      $$\mu = E[X_1] + E[X_2] = \frac{7}{2} + \frac{7}{2} = 7$$
+	      \end{solution}
+	\item Calculate the mean for the distribution given in Table 2, Chapter 2, for the 2 altered dice.
+	      \begin{solution}
+		      Para los dos dados alterados, por simetría y linealidad de la esperanza:
+		      $$\mu = E[X_1 + X_2] = 7$$
+	      \end{solution}
+	\item A random variable can assume only the values 2 and 3. If its mean is $8/3$, find the probabilities for those 2 points.
+	      \begin{solution}
+		      Sea $p = P(X=2)$ y $1-p = P(X=3)$.
+		      $$E[X] = 2p + 3(1-p) = 3 - p = \frac{8}{3} \implies p = \frac{1}{3}$$
+		      Por lo tanto, $P(X=2) = 1/3$ y $P(X=3) = 2/3$.
+	      \end{solution}
+	\item A and B match pennies. Calculate the mean and variance of $x$, where $x$ is the amount won by A after 2 matchings.
+	      \begin{solution}
+		      Los resultados posibles son $x \in \{-2, 0, 2\}$ con probabilidades $1/4, 1/2, 1/4$.
+		      $$\mu = E[X] = -2(1/4) + 0(1/2) + 2(1/4) = 0$$
+		      $$E[X^2] = (-2)^2(1/4) + 0 + 2^2(1/4) = 2 \implies \sigma^2 = 2$$
+	      \end{solution}
+	\item In problem 6 calculate the mean and variance if A quits after the first matching, provided he wins it, but B does not employ this strategy. What does this result say concerning A's strategy?
+	      \begin{solution}
+		      Si A gana el 1.º (prob 1/2), $x = +1$. Si pierde el 1.º (prob 1/2), juega el 2.º: resulta en $x=0$ (prob 1/4) o $x=-2$ (prob 1/4).
+		      $$\mu = 1(1/2) + 0(1/4) - 2(1/4) = 0$$
+		      $$E[X^2] = 1^2(1/2) + 0 + (-2)^2(1/4) = \frac{3}{2} = 1.5 \implies \sigma^2 = 1.5$$
+		      La estrategia de retiro no cambia el beneficio esperado ($\mu=0$), pero reduce la varianza de 2 a 1.5.
+	      \end{solution}
+	\item A coin is tossed until a head appears. If a head appears on the first toss, the player receives \$2 from the bank. If it appears for the first time on the second toss, he receives \$4. In general, if it appears first on toss number $k$, he receives $2^k$ dollars. If his payment exceeds \$1,000,000, he receives only \$1,000,000. Calculate the mean amount to be won by the player of this game. What effect would placing no limit on the amount to be won have on the mean?
+	      \begin{solution}
+		      $P(K=k) = (1/2)^k$. Para $k \le 19$, $2^k \le 1,000,000$, por lo que $P(K=k) 2^k = 1$.
+		      Para $k \ge 20$, el pago se limita a $1,000,000$.
+		      $$\mu = \sum_{k=1}^{19} 1 + 1,000,000 \sum_{k=20}^\infty (1/2)^k = 19 + \frac{1,000,000}{2^{19}} = 19 + 1.90735 = \$20.91$$
+		      Sin límite, la media sería infinita (Paradoja de San Petersburgo).
+	      \end{solution}
+	\item If an urn contains 10 white and 5 black balls and 3 balls are drawn without replacement, what is the mean number of black balls that will be obtained? Calculate the mean by using definition (1) of the text, where $x$ denotes the number of black balls obtained.
+	      \begin{solution}
+		      Distributiva hipergeométrica con $N=15, K=5, n=3$.
+		      $$\mu = n \frac{K}{N} = 3 \cdot \frac{5}{15} = 1$$
+		      Por definición $\mu = \sum x P(X=x)$:
+		      $$0 \cdot \frac{24}{91} + 1 \cdot \frac{45}{91} + 2 \cdot \frac{20}{91} + 3 \cdot \frac{2}{91} = \frac{91}{91} = 1$$
+	      \end{solution}
+	\item Given $f(x) = (1/2)^x$, $x = 1, 2, 3, \dots$, and zero elsewhere, find its moment generating function. Use it to calculate the mean and variance of $x$.
+	      \begin{solution}
+		      $$M_x(\theta) = \sum_{x=1}^\infty e^{\theta x} (1/2)^x = \frac{e^\theta / 2}{1 - e^\theta / 2} = \frac{e^\theta}{2 - e^\theta} \quad (\theta < \ln 2)$$
+		      $$M_x'(0) = \frac{2}{(2-1)^2} = 2 \implies \mu = 2$$
+		      $$M_x''(0) = 6 \implies \sigma^2 = 6 - 2^2 = 2$$
+	      \end{solution}
+	\item Eight dice are rolled. Calling a 5 or 6 a success, find the probability of getting (a) 3 successes, (b) at most 3 successes.
+	      \begin{solution}[a)]
+		      $$P(X=3) = \binom{8}{3} (1/3)^3 (2/3)^5 = \frac{1792}{6561} \approx 0.2731$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$P(X \le 3) = P(0) + P(1) + P(2) + P(3) = \frac{256 + 1024 + 1792 + 1792}{6561} = \frac{4864}{6561} \approx 0.7413$$
+	      \end{solution}
+	\item Suppose a sample of 10 is taken from a day's output of a machine that normally produces 5 per cent defective parts. If the day's production is inspected 100 per cent whenever the sample of 10 gives 2 or more defectives, what is the probability that a day's production will be inspected 100 per cent?
+	      \begin{solution}
+		      $X \sim \text{Binomial}(10, 0.05)$.
+		      $$P(X \ge 2) = 1 - P(0) - P(1) = 1 - (0.95)^{10} - 10(0.05)(0.95)^9 = 1 - 0.5987 - 0.3151 = 0.0861 \quad (8.61\%)$$
+	      \end{solution}
+	\item Suppose that weather records show that on the average 3 of the 30 days in November are rainy days. (a) Assuming a binomial distribution with each day of November as an independent trial, find the probability that next November will have at most 2 rainy days. (b) Give reasons why you may not be justified in using the binomial distribution in solving (a).
+	      \begin{solution}[a)]
+		      $$P(X \le 2) = (0.9)^{30} + 30(0.1)(0.9)^{29} + \binom{30}{2}(0.1)^2(0.9)^{28} \approx 0.0424 + 0.1413 + 0.2277 = 0.4114$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      El clima en días consecutivos no es independiente y la probabilidad de lluvia varía durante el mes.
+	      \end{solution}
+	\item In calculating binomial probabilities, it is convenient to calculate $f(x + 1)$ from $f(x)$ by the formula $f(x + 1) = k(x) f(x)$, where $k(x) = \frac{n-x}{x+1} \frac{p}{q}$. Show that this formula is correct.
+	      \begin{solution}
+		      $$\frac{f(x+1)}{f(x)} = \frac{\frac{n!}{(x+1)!(n-x-1)!} p^{x+1} q^{n-x-1}}{\frac{n!}{x!(n-x)!} p^x q^{n-x}} = \frac{n-x}{x+1} \cdot \frac{p}{q} = k(x)$$
+		      Por lo tanto, $f(x+1) = k(x) f(x)$.
+	      \end{solution}
+	\item If $x$ has the frequency function $f(x) = 1/2$, $0 < x < 2$, calculate the probability that (a) both of 2 sample values will exceed 1 and (b) exactly 2 of 4 sample values will exceed 1.
+	      \begin{solution}[a)]
+		      $p = P(X > 1) = \int_1^2 \frac{x}{2} dx = \frac{3}{4}$.
+		      $$P(\text{ambos} > 1) = p^2 = (3/4)^2 = \frac{9}{16} = 0.5625$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Para $n=4$:
+		      $$P(Y=2) = \binom{4}{2} (3/4)^2 (1/4)^2 = 6 \cdot \frac{9}{16} \cdot \frac{1}{16} = \frac{27}{128} \approx 0.2109$$
+	      \end{solution}
+	\item If $x$ has the frequency function $f(x) = 1$, $0 < x < 1$, (a) what is the probability that at least 2 of 3 sample values will exceed 0.6? (b) What value of $c$ is such that the probability is $1/2$ that at least 2 of 3 sample values will exceed it?
+	      \begin{solution}[a)]
+		      $p = P(X > 0.6) = 0.4$.
+		      $$P(Y \ge 2) = \binom{3}{2}(0.4)^2(0.6) + (0.4)^3 = 0.288 + 0.064 = 0.352$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $p = P(X > c) = 1 - c$. Queremos $3p^2 - 2p^3 = 1/2 \implies 4p^3 - 6p^2 + 1 = 0 \implies p = 1/2$.
+		      $$1 - c = 1/2 \implies c = 0.5$$
+	      \end{solution}
+	\item Given that a binomial variable has mean 12 and variance 8, find $p$ and $n$.
+	      \begin{solution}
+		      $\mu = np = 12$ y $\sigma^2 = npq = 8$.
+		      $$q = \frac{8}{12} = \frac{2}{3} \implies p = 1 - \frac{2}{3} = \frac{1}{3}$$
+		      $$n(1/3) = 12 \implies n = 36$$
+	      \end{solution}
+	\item Experience shows that 10 per cent of the individuals reserving tables at a night club will not appear. If the night club has 50 tables and takes 53 reservations, what is the probability that it will be able to accommodate everyone appearing?
+	      \begin{solution}
+		      Acomoda a todos si los no asistidos $X \ge 3$, donde $X \sim \text{Binomial}(53, 0.10)$.
+		      $$P(X \ge 3) = 1 - P(0) - P(1) - P(2) \approx 1 - (0.0038 + 0.0223 + 0.0647) = 0.9092$$
+	      \end{solution}
+	\item In the world series for baseball, the series is concluded when 1 team has won 4 games. Let $p$ be the probability of team A winning a single game and assume that this probability remains constant in the series. Show that the probabilities of the series ending in 4, 5, 6, or 7 games are .125, .25, .3125, and .3125, respectively, when $p = 1/2$, and .21, .30, .27, and .22, respectively, when $p = 2/3$.
+	      \begin{solution}[a)]
+		      Para $p = 1/2$:
+		      - 4 juegos: $(1/2)^4 + (1/2)^4 = 0.125$
+		      - 5 juegos: $4(1/2)^5 + 4(1/2)^5 = 0.25$
+		      - 6 juegos: $10(1/2)^6 + 10(1/2)^6 = 0.3125$
+		      - 7 juegos: $20(1/2)^7 + 20(1/2)^7 = 0.3125$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Para $p = 2/3$:
+		      - 4 juegos: $(2/3)^4 + (1/3)^4 = 17/81 \approx 0.21$
+		      - 5 juegos: $4(2/3)^4(1/3) + 4(2/3)(1/3)^4 = 8/27 \approx 0.30$
+		      - 6 juegos: $10(2/3)^4(1/3)^2 + 10(2/3)^2(1/3)^4 = 200/729 \approx 0.27$
+		      - 7 juegos: $20(2/3)^4(1/3)^3 + 20(2/3)^3(1/3)^4 = 160/729 \approx 0.22$
+	      \end{solution}
+	\item Use the Poisson approximation to calculate the probability of getting 9 successes in 1000 trials of an experiment for which $p = .01$.
+	      \begin{solution}
+		      $\lambda = np = 1000(0.01) = 10$.
+		      $$P(X=9) = \frac{e^{-10} 10^9}{9!} \approx 0.1251$$
+	      \end{solution}
+	\item Use the Poisson approximation to calculate the probability that at most 1 person in 500 will have a birthday on Christmas. Assume 365 days in the year.
+	      \begin{solution}
+		      $\lambda = 500/365 \approx 1.3699$.
+		      $$P(X \le 1) = e^{-\lambda} (1 + \lambda) \approx e^{-1.3699} (2.3699) \approx 0.6023$$
+	      \end{solution}
+	\item Assume that the number of particles emitted from a radioactive source follows a Poisson distribution with an average emission of 1 particle per second. (a) Find the probability that at most 1 particle will be emitted in 3 seconds. (b) How low an emission rate would be necessary before the probability of getting at most 1 emission in 3 seconds would be at least .80?
+	      \begin{solution}[a)]
+		      $\lambda = 3(1) = 3$.
+		      $$P(X \le 1) = e^{-3}(1 + 3) = 4 e^{-3} \approx 0.1991$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Sea $y = 3\mu$. Queremos $e^{-y}(1+y) \ge 0.80 \implies y \le 0.824$.
+		      $$\mu \le \frac{0.824}{3} \approx 0.275 \text{ partículas/segundo}$$
+	      \end{solution}
+	\item Assume that the number of items of a certain kind purchased in a store during a week's time follows a Poisson distribution with $\mu = 100$. How large a stock should the merchant have on hand to yield a probability of .99 that he will be able to supply the demand?
+	      \begin{solution}
+		      Con aproximación normal: $\mu = 100$, $\sigma = 10$.
+		      $$P(X \le s) = 0.99 \implies \frac{s + 0.5 - 100}{10} = 2.326 \implies s = 122.76 \approx 123 \text{ unidades}$$
+	      \end{solution}
+	\item Suppose the number of telephone calls an operator receives from 9:00 to 9:05 follows a Poisson distribution with $\mu = 3$. (a) Find the probability that the operator will receive no calls in that time interval tomorrow. (b) Find the probability that in the next 3 days the operator will receive a total of 1 call in that time interval.
+	      \begin{solution}[a)]
+		      $$P(X=0) = e^{-3} \approx 0.0498$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Tasa para 3 días (15 min totales): $\lambda = 3 \times 3 = 9$.
+		      $$P(Y=1) = 9 e^{-9} \approx 0.00111$$
+	      \end{solution}
+	\item Solve problem 13, using the Poisson approximation to the binomial distribution and compare answers to see how good the approximation is.
+	      \begin{solution}
+		      $$P(X \le 2) = e^{-3} \left(1 + 3 + \frac{9}{2}\right) = 8.5 e^{-3} \approx 0.4232$$
+		      El valor exacto binomial era $0.4114$. La diferencia es de solo $0.0118$.
+	      \end{solution}
+	\item Assume that customers enter a store at the rate of 120 persons per hour. (a) What is the probability that during a 2-minute interval no one will enter the store? (b) What time interval is such that the probability is 1/2 that no one will enter the store during that interval?
+	      \begin{solution}[a)]
+		      Para $t=2$ min, $\mu = 2 \times 2 = 4$. $P(X=0) = e^{-4} \approx 0.0183$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $P(X=0) = e^{-2t} = 1/2 \implies 2t = \ln 2 \implies t = \frac{\ln 2}{2} \approx 0.3466 \text{ minutos} \quad (\approx 20.8 \text{ segundos})$.
+	      \end{solution}
+	\item (a) Given that $x$ possesses a Poisson distribution with mean $\mu$, show that the moment generating function of $x$ is given by $M_x(\theta) = e^{\mu(e^\theta - 1)}$. (b) By differentiating $M_x(\theta)$, verify that the mean is $\mu$ and show that the variance is also equal to $\mu$.
+	      \begin{solution}[a)]
+		      $$M_x(\theta) = \sum_{x=0}^\infty e^{\theta x} \frac{e^{-\mu} \mu^x}{x!} = e^{-\mu} \sum_{x=0}^\infty \frac{(\mu e^\theta)^x}{x!} = e^{\mu(e^\theta - 1)}$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$M_x'(0) = \mu e^0 = \mu \implies E[X] = \mu$$
+		      $$M_x''(0) = \mu + \mu^2 \implies \sigma^2 = \mu + \mu^2 - \mu^2 = \mu$$
+	      \end{solution}
+	\item Show that the Poisson probabilities increase and then decrease unless $\mu < 1$. Determine what value of $x$ (function of $\mu$) has maximum probability. Consider the ratio of neighboring probabilities.
+	      \begin{solution}
+		      La razón de probabilidades consecutivas es $\frac{f(x)}{f(x-1)} = \frac{\mu}{x}$.
+		      - Si $\mu \le 1$, $\frac{\mu}{x} \le 1$ para todo $x \ge 1$, por lo que disminuye monótonamente.
+		      - Si $\mu > 1$, la probabilidad aumenta para $x < \mu$ y disminuye para $x > \mu$, alcanzando su máximo en $x = [\mu]$.
+	      \end{solution}
+	\item What is the probability that one will arrive at a red signal at an intersection if the light is red 20 seconds out of every 60 seconds?
+	      \begin{solution}
+		      Ciclo total = 60 s.
+		      $$P(\text{Rojo}) = \frac{40}{60} = \frac{2}{3} \approx 0.6667$$
+	      \end{solution}
+	\item Two students agree to meet at a restaurant between 6 and 7 p.m. Find the probability that the first to arrive will not have to wait more than 15 minutes for the second, assuming independent uniform arrivals.
+	      \begin{solution}
+		      En el cuadrado unitario $[0,1] \times [0,1]$, la condición de encuentro es $|X - Y| \le 1/6$.
+		      El área fuera del convenio consiste en dos triángulos de cateto $5/6$.
+		      $$P = 1 - 2 \cdot \frac{1}{2} \left(\frac{5}{6}\right)^2 = 1 - \frac{25}{36} = \frac{11}{36} \approx 0.3056$$
+	      \end{solution}
+	\item Three points are chosen by chance on the circumference of a circle. What is the probability that they will lie on a semicircle?
+	      \begin{solution}
+		      Para $n$ puntos en un círculo, la probabilidad de estar contenidos en un semicírculo es $n / 2^{n-1}$.
+		      Para $n = 3$:
+		      $$P = \frac{3}{2^2} = \frac{3}{4} = 0.75$$
+	      \end{solution}
+	\item Let $t$ denote the life of a radio tube in hours with frequency function $f(t) = c e^{-c t}$, $t > 0$. (a) Find the probability that a tube will last at least 100 hours. (b) Find the probability that a tube will last another 100 hours given that it has already lasted 100 hours.
+	      \begin{solution}
+		      $$P(T \ge t_0) = e^{-t_0 / 100} = 0.90 \implies t_0 = -100 \ln(0.90) \approx 10.54 \text{ horas}$$
+	      \end{solution}
+	\item A random variable has the frequency function $f(x) = a + b x^2$, $0 < x < 1$. If its mean is 3/5, find $a$ and $b$.
+	      \begin{solution}
+		      1. Normalización: $\int_0^1 (a + b x^2) dx = a + b/3 = 1 \implies b = 3 - 3a$.
+		      2. Media: $\int_0^1 (a x + b x^3) dx = a/2 + b/4 = 2/3$.
+		      Sustituyendo $b$: $\frac{a}{2} + \frac{3-3a}{4} = \frac{2}{3} \implies a = 1/3, \, b = 2$.
+	      \end{solution}
+	\item If $f(x) = 1$, $0 < x < 1$, find (a) the mean and variance of $x$ and (b) the mean and variance of $y = x^2$.
+	      \begin{solution}[a)]
+		      $$E[X] = 1/2, \quad E[X^2] = 1/3 \implies \text{Var}(X) = 1/3 - 1/4 = 1/12$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Para $Y = X^2$:
+		      $$E[Y] = 1/3, \quad E[Y^2] = E[X^4] = 1/5 \implies \text{Var}(Y) = 1/5 - 1/9 = 4/45$$
+	      \end{solution}
+	\item Given that $f(x) = c e^{-x}$, $0 < x < 1$, find (a) $c$, (b) $\mu'_1$ by integration, (c) $M_x(\theta)$, and (d) $\mu'_1$ from $M_x(\theta)$.
+	      \begin{solution}[a)]
+		      $\int_0^1 c x dx = c/2 = 1 \implies c = 2$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$\mu_k' = \int_0^1 x^k (2x) dx = \frac{2}{k+2}$$
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $$M_x(\theta) = \int_0^1 2x e^{\theta x} dx = \frac{2(\theta e^\theta - e^\theta + 1)}{\theta^2}$$
+	      \end{solution}
+	      \begin{solution}[d)]
+		      Expandiendo $e^\theta$ en serie de Taylor:
+		      $$M_x(\theta) = \sum_{k=0}^\infty \frac{2}{k+2} \frac{\theta^k}{k!} \implies \mu_k' = \frac{2}{k+2}$$
+	      \end{solution}
+	\item Given that $f(x) = c e^{-x}$, $x > 0$, find (a) $c$, (b) $M_x(\theta)$, (c) $\mu'_k$ from $M_x(\theta)$.
+	      \begin{solution}[a)]
+		      $\int_0^\infty c e^{-x} dx = c = 1$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$M_x(\theta) = \int_0^\infty e^{-(1-\theta)x} dx = \frac{1}{1-\theta} \quad (\theta < 1)$$
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $$\frac{1}{1-\theta} = \sum_{k=0}^\infty k! \frac{\theta^k}{k!} \implies \mu_k' = k!$$
+	      \end{solution}
+	\item Given that $f(x) = c x^a e^{-x}$, $x > 0$, $a$ a positive integer, find (a) $c$, using the Gamma function definition, (b) $M_x(\theta)$, and (c) the mean of $x$ from $M_x(\theta)$.
+	      \begin{solution}[a)]
+		      $\int_0^\infty c x^\alpha e^{-x} dx = c \alpha! = 1 \implies c = \frac{1}{\alpha!}$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$\mu_k' = \int_0^\infty \frac{x^{\alpha+k} e^{-x}}{\alpha!} dx = \frac{(\alpha+k)!}{\alpha!}$$
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $$M_x(\theta) = (1-\theta)^{-(\alpha+1)}$$
+	      \end{solution}
+	      \begin{solution}[d)]
+		      $$(1-\theta)^{-(\alpha+1)} = \sum_{k=0}^\infty \frac{(\alpha+k)!}{\alpha!} \frac{\theta^k}{k!} \implies \mu_k' = \frac{(\alpha+k)!}{\alpha!}$$
+	      \end{solution}
+	\item Assume that the length of telephone conversations $t$ has the frequency function $f(t) = c e^{-t/5}$, $t > 0$, where $t$ is measured in minutes. (a) Find $c$. (b) Find the probability that a conversation will last between 2 and 5 minutes. (c) Find the median conversation length.
+	      \begin{solution}
+		      $$P(X > t_1 + t_2 \mid X > t_1) = \frac{P(X > t_1 + t_2)}{P(X > t_1)} = \frac{e^{-a(t_1+t_2)}}{e^{-at_1}} = e^{-at_2} = P(X > t_2)$$
+	      \end{solution}
+	\item Given that $x$ is normally distributed with $\mu = 10$ and $\sigma = 2$, calculate (a) $P\{x > 13\}$, (b) $P\{9 < x < 11\}$, (c) $P\{x < 6\}$, and (d) $P\{|x - 10| < 3\}$.
+	      \begin{solution}
+		      $$M_x(\theta) = \int_0^1 x e^{\theta x} dx + \int_1^2 (2-x) e^{\theta x} dx = \left(\frac{e^\theta - 1}{\theta}\right)^2$$
+	      \end{solution}
+	\item If $x$ is normally distributed with $\mu = 1$ and $\sigma = 4$, find (a) $P\{x > 2\}$ and (b) $P\{-3 < x < 5\}$.
+	      \begin{solution}[a)]
+		      Con $Z = 2(X-1)$: $P(X > 2) = P(Z > 2) = 1 - \Phi(2) \approx 0.0228$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$P(0 < X < 1) = P(-2 < Z < 0) = \Phi(0) - \Phi(-2) = 0.5 - 0.0228 = 0.4772$$
+	      \end{solution}
+	\item If $x$ is normally distributed with $\mu = 1$ and $\sigma = 2$, find a number $x_0$ such that $P\{x > x_0\} = 0.10$.
+	      \begin{solution}[a)]
+		      $z_0 = 1.28155 \implies x_0 = 1 + 2(1.28155) = 3.5631$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $z_1 = 0.84162 \implies \frac{-x_0 - 1}{2} = 0.84162 \implies x_0 = -2.6832$.
+	      \end{solution}
+	\item Assume that the life in hours of a radio tube is normally distributed with mean 200 hours. If a purchaser requires at least 90 per cent of them to have lives exceeding 150 hours, what is the largest value that $\sigma$ can have and still have the purchaser satisfied?
+	      \begin{solution}
+		      $$P\left(Z > \frac{150-200}{\sigma}\right) \ge 0.90 \implies \frac{50}{\sigma} \ge 1.28155 \implies \sigma \le 39.02 \text{ horas}$$
+	      \end{solution}
+	\item Assume that height of adult males is normally distributed with $\mu = 69$ inches and $\sigma = 3$ inches. What is the conditional probability that an individual will be taller than 72 inches given that he is taller than 70 inches?
+	      \begin{solution}
+		      $P(X > 70) = P(Z > 1/3) \approx 0.3694$, $P(X > 72) = P(Z > 1) \approx 0.1587$.
+		      $$P(X > 72 \mid X > 70) = \frac{0.1587}{0.3694} \approx 0.4295$$
+	      \end{solution}
+	\item Fit a normal curve to the histogram for the data of problem 3, Chapter 4, by finding $\mu$ and $\sigma$ for the data and graphing the normal curve with those parameters.
+	      \begin{solution}
+		      La curva ajustada viene dada por:
+		      $$f(x) = \frac{N \cdot w}{s \sqrt{2\pi}} \exp\left(-\frac{(x-\bar{x})^2}{2s^2}\right)$$
+		      donde $N$ es el tamaño muestral y $w$ el ancho del intervalo.
+	      \end{solution}
+	\item Find $\mu_4$ for the normal distribution by using the integral definition and integration by parts.
+	      \begin{solution}
+		      Para $k=2m$: $\mu_{2m} = (2m-1)\sigma^2 \mu_{2m-2}$.
+		      Iterando hasta $\mu_0 = 1$, se obtiene $\mu_{2m} = (2m-1)!! \sigma^{2m} = \frac{(2m)!}{2^m m!} \sigma^{2m}$.
+	      \end{solution}
+	\item A coin is tossed 12 times. Find the probability, both exactly and by the normal approximation, of getting 8 heads.
+	      \begin{solution}[a)]
+		      Exacta: $\binom{12}{4} (0.5)^{12} = \frac{495}{4096} \approx 0.1208$.
+		      Normal con corrección por continuidad: $P(-1.44 \le Z \le -0.87) \approx 0.1187$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Exacta: $\frac{794}{4096} \approx 0.1938$.
+		      Normal: $P(Z \le -0.87) \approx 0.1932$.
+	      \end{solution}
+	\item A die is tossed 12 times. Counting a 5 or 6 as a success, what is the probability of getting at least 6 successes? Use the normal approximation.
+	      \begin{solution}[a)]
+		      $\mu = 4, \sigma = \sqrt{8/3} \approx 1.633$.
+		      $$P(-0.31 \le Z \le 0.31) \approx 0.2406$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$P(Z \le 0.31) \approx 0.6203$$
+	      \end{solution}
+	\item Given $p = .4$ and $n = 1350$ for the binomial variable $x$, use the normal approximation to calculate $P\{500 \le x \le 560\}$.
+	      \begin{solution}[a)]
+		      $$P(-1.69 \le Z \le 1.14) = \Phi(1.14) - \Phi(-1.69) \approx 0.8726 - 0.0451 = 0.8275$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$P(Z \le 2.19) = \Phi(2.19) \approx 0.9859$$
+	      \end{solution}
+	\item A die is tossed 90 times. Find the probability of getting 15 aces (a) using the exact binomial formula, (b) using the Poisson approximation, (c) using the normal approximation.
+	      \begin{solution}[a)]
+		      $$P(X=15) = \binom{90}{15} (1/6)^{15} (5/6)^{75} \approx 0.1127$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $\mu = 15, \sigma = 3.5355$.
+		      $$P(-0.14 \le Z \le 0.14) \approx 0.1124$$
+	      \end{solution}
+	\item Find a number $x_0$ such that the probability of getting a number of heads between $x_0$ and $100 - x_0$ inclusive in 100 tosses of a coin is approximately .90.
+	      \begin{solution}
+		      $\mu = 500, \sigma = \sqrt{250} \approx 15.811$.
+		      $$\frac{x_0 + 0.5}{15.811} = 1.645 \implies x_0 + 0.5 = 26.01 \implies x_0 = 26$$
+	      \end{solution}
+	\item A coin is tossed 400 times. Would 215 heads be considered a reasonable result?
+	      \begin{solution}
+		      $\mu = 200, \sigma = 10$.
+		      $$Z = \frac{214.5 - 200}{10} = 1.45$$
+		      Como $|Z| = 1.45 < 1.96$ ($p = 0.147$), el resultado es completamente razonable y no se aleja significativamente del promedio.
+	      \end{solution}
+	\item Experience shows that 20 per cent of a certain kind of seed germinates. If 50 seeds are planted, what is the probability that at least 14 seeds will germinate?
+	      \begin{solution}
+		      $\mu = 80, \sigma = 8$.
+		      $$Z = \frac{50.5 - 80}{8} = -3.69$$
+		      Como $|Z| = 3.69 > 1.96$, se rechaza contundentemente la hipótesis de $p=0.20$.
+	      \end{solution}
+	\item About 9 per cent of the population of the country is between 20 and 24 years of age inclusive. In a city of 10,000, what is the probability that there will be at least 1000 persons in this age group?
+	      \begin{solution}
+		      $\mu = 1080, \sigma = 31.35$.
+		      $$Z = \frac{1299.5 - 1080}{31.35} = 7.00$$
+		      Como $Z = 7.00 \gg 1.96$, la ciudad no es típica (proporción significativamente superior).
+	      \end{solution}
+	\item A manufacturer has found from experience that 3 per cent of his product is defective. If he sells his product in boxes of 100 and guarantees that at most 4 will be defective, what is the probability that a box will violate the guarantee?
+	      \begin{solution}[a)]
+		      $$\mu = 800(0.03) = 24 \text{ unidades}$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $\sigma = \sqrt{23.28} \approx 4.825$.
+		      $$P(X \le 29) = P(Z \le 1.14) \approx 0.8729$$
+	      \end{solution}
+	\item A manufacturer of cotter pins knows that 5 per cent of his product is defective. If he sells them in boxes of 100 and guarantees that not more than 4 will be defective, what is the probability that a box will fail to meet the guarantee? Use the Poisson approximation.
+	      \begin{solution}
+		      $\mu = 5, \sigma = \sqrt{4.75} \approx 2.179$.
+		      $$P(X \ge 11) = P(Z \ge 2.52) = 1 - \Phi(2.52) \approx 0.0058$$
+	      \end{solution}
+	\item Suppose that you wish to construct a control chart for the proportion $p'$ of defectives in a process. Samples of size 1000 are taken each day for 20 days and a total of 30 defectives is found. Calculate the 3-sigma control limits for $p'$.
+	      \begin{solution}
+		      $$\sigma_{p'} = \sqrt{\frac{0.005 \times 0.995}{1200}} \approx 0.002036$$
+		      LCL $= \max(0, 0.005 - 3(0.002036)) = 0$.
+		      UCL $= 0.005 + 3(0.002036) = 0.0111$.
+		      Los límites son $0$ y $0.0111$ ($1.11\%$).
+	      \end{solution}
+	\item In the manufacturing of parts, the following data were obtained for the daily percentage of defectives in samples of 1000 parts for 38 days. Construct a control chart and plot these points. % fig_prob57
+	      \begin{solution}
+		      % fig_prob57
+		      La media de las proporciones defectuosas es $\bar{p} = 2.48\%$.
+		      $$\sigma_p = \sqrt{\frac{2.48 \times 97.52}{1000}} = 0.492\%$$
+		      Límites a 3 sigma: $\text{LCL} = 1.01\%$, $\text{UCL} = 3.96\%$.
+		      Los días 18 (4.6\%), 22 (4.3\%) y 38 (4.2\%) se encuentran fuera de control.
+	      \end{solution}
+	\item A sample is to be taken in a city to estimate the percentage of families willing to pay 200 dollars for a home freezer. It is desired to have, with a probability of .95, an estimate correct to within 2.5 per cent absolute. Tentatively, it is estimated that the percentage is around 20 per cent. How large a sample should be taken?
+	      \begin{solution}
+		      $$n = \frac{(1.96)^2 (0.20)(0.80)}{(0.025)^2} = \frac{0.614656}{0.000625} \approx 983.5 \implies n = 984$$
+	      \end{solution}
+	\item If you wished to estimate the proportion of Republicans in a certain city to within .02 with a probability of .99, how large a sample would you need if you had no prior knowledge of the proportion?
+	      \begin{solution}[a)]
+		      $$n = \frac{(1.645)^2 (0.4)(0.6)}{(0.02)^2} = 1623.6 \implies n = 1624$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$n = \frac{(1.645)^2 (0.25)}{(0.02)^2} = 1691.25 \implies n = 1692$$
+	      \end{solution}
+	\item (a) If you rolled a die 240 times and obtained 50 sixes, would you decide that the die was loaded? (b) If you rolled a die 2400 times and obtained 500 sixes, would you decide that the die was loaded?
+	      \begin{solution}[a)]
+		      $\mu = 40, \sigma = 5.774$. $Z = \frac{49.5 - 40}{5.774} = 1.645$. Con un valor p de 0.05, existe evidencia al límite de sesgo.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Para los dos experimentos combinados: $N=480$, 98 seises ($\mu=80, \sigma=8.165$).
+		      $$Z = \frac{97.5 - 80}{8.165} = 2.143$$
+		      Como $Z = 2.14 > 1.645$, se confirma de manera concluyente el sesgo en favor del seis.
+	      \end{solution}
+	\item Assume that telephone calls coming into a switchboard follow a Poisson distribution. If the average number of calls per minute is 4, find the probability that during a 3-minute period at least 15 calls will be received.
+	      \begin{solution}
+		      Con aproximación normal ($\mu = 15, \sigma = \sqrt{15} \approx 3.873$):
+		      $$P(X \ge 26) = P(Z \ge 2.71) = 1 - \Phi(2.71) \approx 0.0034$$
+	      \end{solution}
+	\item Assuming that the number of white blood cells per unit of volume of blood follows a Poisson distribution with $\mu = 6000$ per cubic millimeter, what is the probability, using a normal approximation, that a count of 100 or less will be observed in a $1/100$ cubic millimeter sample?
+	      \begin{solution}
+		      $$P(X \le 100) = P(Z \le -1.86) = 1 - \Phi(1.86) \approx 0.0312$$
+	      \end{solution}
+	\item If the number of telephone calls coming in to a given switchboard during a period of a minute follows a Poisson distribution with $\mu = 10$ and the switchboard can handle at most 20 calls per minute, (a) what is the probability, using a normal approximation, that during the next minute the switchboard will be overtaxed? (b) What is the approximate probability that it will not be overtaxed during an hour's service if the numbers of calls in consecutive minutes are assumed to be independently distributed?
+	      \begin{solution}[a)]
+		      $\sigma = 3.162$. $P(X \ge 21) = P(Z \ge 3.32) \approx 0.00045$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$P(\text{Sin sobrecarga en 60 min}) = (1 - 0.00045)^{60} \approx e^{-0.027} \approx 0.9734$$
+	      \end{solution}
+	\item For $n = 12$ and $p = 1/4$, plot on the same piece of graph paper (a) the binomial histogram, (b) the Poisson histogram, and (c) the fitted normal curve by ordinates. Note the extent to which (b) and (c) approximate the binomial. % fig_prob64
+	      \begin{solution}
+		      % fig_prob64
+		      Se comparan la distribución Binomial $(12, 1/4)$, Poisson ($\lambda = 3$) y la curva Normal $(\mu = 3, \sigma = 1.5)$.
+	      \end{solution}
+	\item A source of liquid is known to contain bacteria with the mean number of bacteria per cubic centimeter equal to 3. Ten 1-cubic centimeter test tubes are filled with the liquid. Assuming the Poisson distribution is applicable, calculate the probability (a) that all 10 test tubes will show growth, that is, contain at least 1 bacterium each and (b) that exactly 7 test tubes will show growth.
+	      \begin{solution}[a)]
+		      Probabilidad de crecimiento en 1 tubo: $p = 1 - e^{-3} \approx 0.9502$.
+		      $$P(Y = 10) = (0.9502)^{10} \approx 0.5987$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$P(Y = 7) = \binom{10}{7} (0.9502)^7 (0.0498)^3 \approx 0.0103$$
+	      \end{solution}
+	\item If $f(x) = c x e^{-x/2}$, $x > 0$, find (a) $c$, (b) the mean of $x$, and (c) the variance of $x$.
+	      \begin{solution}[a)]
+		      $\int_0^\infty c x e^{-x^2/2} dx = c = 1$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$\mu = \int_0^\infty x^2 e^{-x^2/2} dx = \sqrt{\frac{\pi}{2}} \approx 1.2533$$
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $$E[X^2] = 2 \implies \sigma^2 = 2 - \frac{\pi}{2} \approx 0.4292$$
+	      \end{solution}
+	\item In firing at a target assume that the horizontal distance a shot hits from the center line is normally distributed with $\sigma = 2$ feet. (a) In 200 shots how many would be expected to miss the target if it is 10 feet wide and sufficiently high? (b) How many shots would you need to fire to be certain with a probability of .95 of getting 50 or more shots within 3 feet of the centerline?
+	      \begin{solution}[a)]
+		      Probabilidad de acertar en $\pm 5$ ft: $P(-2.5 \le Z \le 2.5) = 0.9876$.
+		      Fallos esperados: $200 \times 0.0124 \approx 2.48 \text{ tiros}$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Probabilidad en $\pm 3$ ft: $p_1 = P(-1.5 \le Z \le 1.5) = 0.8664$.
+		      Resolviendo $P(Y \ge 50) \ge 0.95$ se obtiene $n \ge 63$ tiros.
+	      \end{solution}
+	\item Fit a Poisson function to the following data on the number of deaths from the kick of a horse per army corps per year, for 10 Prussian Army Corps for 20 years (total 200 units): $x = 0, 1, 2, 3, 4$; $f = 109, 65, 22, 3, 1$.
+	      \begin{solution}
+		      Media muestral $\hat{\lambda} = \frac{65 + 44 + 9 + 4}{200} = 0.61$.
+		      Las frecuencias esperadas $E_x = 200 \frac{e^{-0.61}(0.61)^x}{x!}$ son:
+		      $E_0 = 108.67$, $E_1 = 66.29$, $E_2 = 20.22$, $E_3 = 4.11$, $E_4 = 0.63$.
+	      \end{solution}
+	\item Fit a binomial function to the data on the number of seeds germinating among 10 seeds on damp filter paper for 80 sets of seeds.
+	      \begin{solution}
+		      Semillas germinadas totales = 174 en 800 ensayos.
+		      Proporción estimada $\hat{p} = \frac{174}{800} = 0.2175$.
+		      Frecuencias esperadas: $E_x = 80 \binom{10}{x} (0.2175)^x (0.7825)^{10-x}$.
+	      \end{solution}
+	\item A sample of 2 is taken from a box of 10 articles. If 4 of the articles are defective, what is the probability of getting no defectives in the sample?
+	      \begin{solution}
+		      $$P(X=0) = \frac{\binom{6}{2}}{\binom{10}{2}} = \frac{15}{45} = \frac{1}{3} \approx 0.3333$$
+	      \end{solution}
+	\item In considering a lot of 100 items, a purchaser agrees to buy if a sample of 10 shows at most 1 defective. If the lot actually contains 10 per cent defectives, what is the probability that the purchase will be made? Compare your result with that based on a binomial approximation.
+	      \begin{solution}
+		      Exacta hipergeométrica: $P(X=0) + P(X=1) = 0.3305 + 0.4057 = 0.7362$.
+		      Aproximación binomial: $(0.9)^{10} + 10(0.1)(0.9)^9 = 0.3487 + 0.3874 = 0.7361$.
+	      \end{solution}
+	\item A box contains 100 items of which 5 are defective. Let $x$ denote the number of defectives found in a sample of 10. (a) Calculate the probability that $x = 2$. (b) Use the binomial approximation to make the calculation. (c) Use the Poisson approximation to make the calculation.
+	      \begin{solution}[a)]
+		      Hypergeométrica exacta: $\frac{\binom{5}{2}\binom{95}{8}}{\binom{100}{10}} \approx 0.0702$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Binomial ($p=0.05$): $\binom{10}{2} (0.05)^2 (0.95)^8 \approx 0.0746$.
+	      \end{solution}
+	      \begin{solution}[c)]
+		      Poisson ($\lambda = 0.5$): $\frac{e^{-0.5} (0.5)^2}{2!} \approx 0.0758$.
+	      \end{solution}
+	\item A bag contains 2 red, 3 green, and 4 black balls. If 4 balls are drawn in succession with replacement each time, what is the probability of getting 1 red, 1 green, and 2 black balls?
+	      \begin{solution}
+		      Multinomial con $p_R = 2/9, p_G = 3/9, p_B = 4/9$:
+		      $$P = \frac{4!}{1! 1! 2!} \left(\frac{2}{9}\right) \left(\frac{3}{9}\right) \left(\frac{4}{9}\right)^2 = \frac{128}{729} \approx 0.1756$$
+	      \end{solution}
+	\item Work problem 73 if there are no replacements of the drawn balls.
+	      \begin{solution}
+		      Hipergeométrica multivariada:
+		      $$P = \frac{\binom{2}{1}\binom{3}{1}\binom{4}{2}}{\binom{9}{4}} = \frac{2 \times 3 \times 6}{126} = \frac{2}{7} \approx 0.2857$$
+	      \end{solution}
+	\item Calculate the probability of getting a total of 6 if 3 dice are thrown simultaneously.
+	      \begin{solution}
+		      Casos favorables: $(1,1,4)$ [3 permutaciones], $(1,2,3)$ [6 permutaciones], $(2,2,2)$ [1 caso]. Total = 10.
+		      $$P = \frac{10}{216} = \frac{5}{108} \approx 0.0463$$
+	      \end{solution}
+	\item A game of chance consists in tossing a ball into boxes numbered 1, 2, 3, and 4. If the probabilities for landing in these boxes are 1/2, 1/8, 1/4, and 1/8, respectively, and one receives in dollars the number on the box, what is the probability of winning at least 5 dollars when taking 2 tosses?
+	      \begin{solution}
+		      Suma $< 5$: $S=2 \implies 144/625$, $S=3 \implies 144/625$, $S=4 \implies 132/625$.
+		      $$P(S \ge 5) = 1 - \frac{420}{625} = \frac{205}{625} = \frac{41}{125} = 0.328$$
+	      \end{solution}
+	\item What is the probability in 12 rolls of a die that each side will come up twice? Show that no other possible result has a higher probability of occurring.
+	      \begin{solution}
+		      $$P = \frac{12!}{(2!)^6} \left(\frac{1}{6}\right)^{12} \approx 0.003438$$
+		      El coeficiente multinomial $\frac{N!}{\prod n_i!}$ bajo $\sum n_i = N$ se maximiza cuando los $n_i$ son lo más uniformes posible ($n_i = 12/6 = 2$).
+	      \end{solution}
+	\item Given $f(x) = e^{-x}$, $x > 0$, find, by the change of variable technique, the frequency function of the variable (a) $y = 1/x$ and (b) $y = \log_e x$.
+	      \begin{solution}[a)]
+		      $x = 1/y \implies |dx/dy| = 1/y^2$.
+		      $$g(y) = \frac{e^{-1/y}}{y^2}, \quad y > 0$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $x = e^y \implies dx/dy = e^y$.
+		      $$g(y) = e^{y - e^y}, \quad -\infty < y < \infty$$
+	      \end{solution}
+	\item Given $f(x) = x e^{-x^2/2}$, $x > 0$, find the frequency function of the variable (a) $y = x + 1$, (b) $y = x^2$, (c) $y = \log_e x$.
+	      \begin{solution}[a)]
+		      $x = y-1 \implies g(y) = (y-1) e^{-(y-1)^2/2}, \quad y \ge 1$.
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $x = \sqrt{y} \implies dx/dy = \frac{1}{2\sqrt{y}} \implies g(y) = \frac{1}{2} e^{-y/2}, \quad y \ge 0$.
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $x = e^y \implies g(y) = e^{2y - e^{2y}/2}, \quad -\infty < y < \infty$.
+	      \end{solution}
+	\item Given that $\theta$ is uniformly distributed over the interval $-\pi/2$ to $\pi/2$, find the frequency function of $z = A \sin \theta$, where $A$ is a constant.
+	      \begin{solution}
+		      $\theta = \arcsin(z/A) \implies |d\theta/dz| = \frac{1}{\sqrt{A^2 - z^2}}$.
+		      $$g(z) = \frac{1}{\pi \sqrt{A^2 - z^2}}, \quad -A \le z \le A$$
+	      \end{solution}
+	\item Let $x$ be a standard normal variable. Find the frequency function of (a) $2x + 1$, (b) $x^2 + 1$.
+	      \begin{solution}[a)]
+		      $$g(y) = \frac{1}{2\sqrt{2\pi}} e^{-\frac{(y-1)^2}{8}}, \quad -\infty < y < \infty \quad [N(1, 4)]$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      Con $x = \pm \sqrt{\frac{y-1}{2}}$:
+		      $$g(y) = \frac{1}{2\sqrt{\pi (y-1)}} e^{-\frac{y-1}{4}}, \quad y \ge 1$$
+	      \end{solution}
+	\item Given that $x$ is uniformly distributed over the interval $-1$ to $1$, find the frequency function of (a) $x^2$, (b) $-\log_e |x|$.
+	      \begin{solution}[a)]
+		      $$g(y) = 2 \left(\frac{1}{2}\right) \frac{1}{2\sqrt{y}} = \frac{1}{2\sqrt{y}}, \quad 0 < y \le 1$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$g(y) = e^{-y}, \quad y \ge 0 \quad [\text{Exponencial con } \mu=1]$$
+	      \end{solution}
+	\item Given $f(x) = 2(1 - x)$, $0 < x < 1$, find the distribution of $z = x^2$.
+	      \begin{solution}
+		      $x = \sqrt{z} \implies dx/dz = \frac{1}{2\sqrt{z}}$.
+		      $$g(z) = \frac{1 - \sqrt{z}}{\sqrt{z}} = \frac{1}{\sqrt{z}} - 1, \quad 0 < z \le 1$$
+	      \end{solution}
+	\item Given that $x$ has the continuous distribution function $F(x)$, find expressions for the distribution functions of the variables (a) $y = e^x$, (b) $y = \log_e x$, (c) $y = F(x)$.
+	      \begin{solution}[a)]
+		      $$G(y) = P(X \le \ln y) = F(\ln y), \quad y > 0$$
+	      \end{solution}
+	      \begin{solution}[b)]
+		      $$G(y) = P(X \le e^y) = F(e^y), \quad -\infty < y < \infty$$
+	      \end{solution}
+	      \begin{solution}[c)]
+		      $$G(y) = P(F(X) \le y) = y, \quad 0 \le y \le 1 \quad [U(0,1)]$$
+	      \end{solution}
+	\item A variable $x$ is said to have a log-normal distribution if $y = \log_e x$ is normally distributed. Given that the mean and variance of $y$ are 0 and 1, respectively, find the frequency function of $x$.
+	      \begin{solution}
+		      $y = \ln x \implies dy/dx = 1/x$.
+		      $$g(x) = \frac{1}{x \sqrt{2\pi}} e^{-\frac{(\ln x)^2}{2}}, \quad x > 0$$
+	      \end{solution}
+	\item Show that the Cauchy distribution given by (9), Chapter 4, does not possess a mean.
+	      \begin{solution}
+		      La integral de la esperanza absoluta diverge:
+		      $$\int_0^\infty \frac{x}{\pi(1+x^2)} dx = \frac{1}{2\pi} \left[\ln(1+x^2)\right]_0^\infty = \infty$$
+		      Al no ser absolutamente convergente, la media no existe.
+	      \end{solution}
+	\item Show that the mean of the hypergeometric distribution is $\mu = n p$ by employing the relation $\binom{N p}{x} = \frac{N p}{x} \binom{N p - 1}{x - 1}$.
+	      \begin{solution}
+		      $$\mu = \sum_{x=1}^n x \frac{\binom{Np}{x}\binom{N(1-p)}{n-x}}{\binom{N}{n}} = \frac{Np}{\frac{N}{n}\binom{N-1}{n-1}} \sum_{x=1}^n \binom{Np-1}{x-1}\binom{N(1-p)}{n-x}$$
+		      Por la identidad de Vandermonde, la suma equivale a $\binom{N-1}{n-1}$. Simplificando: $\mu = np$.
+	      \end{solution}
+	\item An experiment is to be conducted 100 times to determine whether a possible outcome has probability $p = .4$ or $p > .4$. If $x$ denotes the number of outcomes and if $x > 48$ is chosen as the critical region for testing $H_0: p = .4$, find an expression for the power function of the test.
+	      \begin{solution}
+		      $$\pi(p) = \sum_{x=48}^{100} \binom{100}{x} p^x (1-p)^{100-x}$$
+	      \end{solution}
+	\item In problem 88 use the normal approximation to find an expression for the power function.
+	      \begin{solution}
+		      $$\pi(p) \approx \Phi\left(\frac{100p - 47.5}{10\sqrt{p(1-p)}}\right)$$
+	      \end{solution}
+	\item A box containing 100 items has an unknown but small proportion $p$ of defectives. If $x$ denotes the number of defectives in a sample of 10 and one is interested in testing the hypothesis $H_0: p = 1/10$ against $p < 1/10$ by using $x \le 2$ as a critical region, find an expression for the power function of the test.
+	      \begin{solution}
+		      $$\pi(p) = \sum_{x=0}^2 \frac{\binom{100p}{x} \binom{100(1-p)}{10-x}}{\binom{100}{10}}$$
+	      \end{solution}
+	\item Assume that the number of persons per minute buying ferry tickets is 10. Find an expression for the probability that at least $t$ minutes will elapse before 50 tickets will be sold.
+	      \begin{solution}
+		      Esto equivale a vender 49 o menos boletos en los primeros $t$ minutos:
+		      $$P(N(t) \le 49) = \sum_{x=0}^{49} \frac{e^{-10t} (10t)^x}{x!}$$
+	      \end{solution}
+\end{enumerate}
+\end{enumerate}
