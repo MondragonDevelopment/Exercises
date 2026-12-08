@@ -1,6 +1,6 @@
 # Chimal-problemas
 
-# +author: MondragonDevelopment
+# +author: MondragonDevelopment et al
 
 This repo stores the Chimal Homeworks
 
