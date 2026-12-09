@@ -1,4 +1,4 @@
-\section{Problemas capitulo 2}
+\section{Capítulo 2}
 \begin{enumerate}
 	\item A die has 2 of its sides painted red, 2 black, and 2 yellow. If the die is rolled twice, describe a 2-dimensional sample space for the experiment. What probabilities would you assign to the various sample points?
 	      \begin{solution}
@@ -139,13 +139,19 @@
 	\item A group of businessmen consists of 30 per cent Democrats and 70 percent Republicans. If 20 per cent Of the Democrats and 40 per cent of the Republicans smoke cigars, what is the probability that a cigar-smoking businessman is a Republican ?
 	      \begin{solution}
 		      Por el teorema de Bayes:
-		      \[ P(R|C) = \frac{P(R)P(C|R)}{P(D)P(C|D) + P(R)P(C|R)} = \frac{0.70 \times 0.40}{0.30 \times 0.20 + 0.70 \times 0.40} = \frac{0.28}{0.34} = \frac{14}{17} \approx 0.8235 \]
+		      \begin{align*}
+			      P(R|C) & = \frac{P(R)P(C|R)}{P(D)P(C|D) + P(R)P(C|R)} = \frac{0.70 \times 0.40}{0.30 \times 0.20 + 0.70 \times 0.40} \\
+			             & = \frac{0.28}{0.34} = \frac{14}{17} \approx 0.8235
+		      \end{align*}
 	      \end{solution}
 
 	\item A test for detccting cancer which appears promising has been developed. It was found that 98 per cent of the cancer patients in a large hospital reacted positively to the test, whereas only 4 per cent of those not having cancer did so. If 3 per cent of the patients in the hospital have cancer, what is the probability that a patient selected by chance who reacts positively to the test Will actually have cancer?
 	      \begin{solution}
 		      Por el teorema de Bayes:
-		      \[ P(C|+) = \frac{P(C)P(+|C)}{P(C)P(+|C) + P(C^c)P(+|C^c)} = \frac{0.03 \times 0.98}{0.03 \times 0.98 + 0.97 \times 0.04} = \frac{0.0294}{0.0682} = \frac{147}{341} \approx 0.4311 \]
+		      \begin{align*}
+			      P(C|+) & = \frac{P(C)P(+|C)}{P(C)P(+|C) + P(C^c)P(+|C^c)} = \frac{0.03 \times 0.98}{0.03 \times 0.98 + 0.97 \times 0.04} \\
+			             & = \frac{0.0294}{0.0682} = \frac{147}{341} \approx 0.4311
+		      \end{align*}
 	      \end{solution}
 
 	\item Each of 3 boxes has 2 drawers. One box contains a gold coin in each drawer, another contains a silver coin in each drawer, and the third contains a gold coin in one drawer and a silver coin in the other. A box is choscn, a drawer is opened and found to contain a gold coin. What is the probability that the coin in the other drawer is silver?
@@ -156,6 +162,7 @@
 	\item A, B, and C in order toss a coin. The first one to throw a head wins. What are their respective chances of winning? Note that the game may continue indefinitely.
 	      \begin{solution}
 		      Por suma de series geométricas:
+
 		      $P(A) = \frac{1/2}{1 - 1/8} = \frac{4}{7}$, \quad $P(B) = \frac{1/4}{1 - 1/8} = \frac{2}{7}$, \quad $P(C) = \frac{1/8}{1 - 1/8} = \frac{1}{7}$.
 	      \end{solution}
 
@@ -256,7 +263,10 @@
 
 	\item Show that $\binom{n}{r-1}+\binom{n}{r}=\binom{n+1}{r}$
 	      \begin{solution}
-		      \[ \binom{n}{r-1} + \binom{n}{r} = \frac{n!}{(r-1)!(n-r+1)!} + \frac{n!}{r!(n-r)!} = \frac{n!}{r!(n-r+1)!} [r + (n-r+1)] = \frac{(n+1)!}{r!(n+1-r)!} = \binom{n+1}{r} \]
+		      \begin{align*}
+			      \binom{n}{r-1} + \binom{n}{r} & = \frac{n!}{(r-1)!(n-r+1)!} + \frac{n!}{r!(n-r)!} = \frac{n!}{r!(n-r+1)!} [r + (n-r+1)] \\
+			                                    & = \frac{(n+1)!}{r!(n+1-r)!} = \binom{n+1}{r}
+		      \end{align*}
 	      \end{solution}
 
 	\item Given the discrete frequency function $f (x) = e^{-1}/x!$, $x = 0, 1, 2, \dots$ (a) calculate $P\{x=2\}$; (b) calculate $P\{x<2\}$; and (c) show that $e^{-1}$ is the proper constant for this frequency function.

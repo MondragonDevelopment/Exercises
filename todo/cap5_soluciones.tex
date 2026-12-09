@@ -1,17 +1,17 @@
-\section{Problemas capitulo 5}
+\section{Capítulo 5}
 \begin{enumerate}
 	\item Calculate the mean and variance for $x$, the face number that comes up when rolling an honest die.
 	      \begin{solution}
 		      Con $x \in \{1,2,3,4,5,6\}$ y $P(X=x) = 1/6$:
-		      $$\mu = E[X] = \frac{1+2+3+4+5+6}{6} = \frac{7}{2} = 3.5$$
-		      $$E[X^2] = \frac{1+4+9+16+25+36}{6} = \frac{91}{6}$$
-		      $$\sigma^2 = E[X^2] - \mu^2 = \frac{91}{6} - \frac{49}{4} = \frac{35}{12} \approx 2.9167$$
+		      $\mu = E[X] = \frac{1+2+3+4+5+6}{6} = \frac{7}{2} = 3.5$
+		      $E[X^2] = \frac{1+4+9+16+25+36}{6} = \frac{91}{6}$
+		      $\sigma^2 = E[X^2] - \mu^2 = \frac{91}{6} - \frac{49}{4} = \frac{35}{12} \approx 2.9167$
 	      \end{solution}
 	\item A die is loaded so that the probability of a given face turning up is proportional to the number on that face. Calculate the mean and variance for $x$, the face number showing.
 	      \begin{solution}
 		      $P(X=x) = c x \implies c \sum_{x=1}^6 x = 21c = 1 \implies c = 1/21$.
-		      $$\mu = \sum_{x=1}^6 x \cdot \frac{x}{21} = \frac{91}{21} = \frac{13}{3} \approx 4.3333$$
-		      $$E[X^2] = \frac{1}{21} \sum_{x=1}^6 x^3 = \frac{441}{21} = 21$$
+		      $\mu = \sum_{x=1}^6 x \cdot \frac{x}{21} = \frac{91}{21} = \frac{13}{3} \approx 4.3333$
+		      $E[X^2] = \frac{1}{21} \sum_{x=1}^6 x^3 = \frac{441}{21} = 21$
 		      $$\sigma^2 = 21 - \left(\frac{13}{3}\right)^2 = \frac{20}{9} \approx 2.2222$$
 	      \end{solution}
 	\item Calculate the mean for $x$, the sum of the face numbers that come up when rolling 2 honest dice.
@@ -73,7 +73,10 @@
 	\item Suppose a sample of 10 is taken from a day's output of a machine that normally produces 5 per cent defective parts. If the day's production is inspected 100 per cent whenever the sample of 10 gives 2 or more defectives, what is the probability that a day's production will be inspected 100 per cent?
 	      \begin{solution}
 		      $X \sim \text{Binomial}(10, 0.05)$.
-		      $$P(X \ge 2) = 1 - P(0) - P(1) = 1 - (0.95)^{10} - 10(0.05)(0.95)^9 = 1 - 0.5987 - 0.3151 = 0.0861 \quad (8.61\%)$$
+		      \begin{align*}
+			      P(X \ge 2) & = 1 - P(0) - P(1) = 1 - (0.95)^{10} - 10(0.05)(0.95)^9 \\
+			                 & = 1 - 0.5987 - 0.3151 = 0.0861 \quad (8.61\%)
+		      \end{align*}
 	      \end{solution}
 	\item Suppose that weather records show that on the average 3 of the 30 days in November are rainy days. (a) Assuming a binomial distribution with each day of November as an independent trial, find the probability that next November will have at most 2 rainy days. (b) Give reasons why you may not be justified in using the binomial distribution in solving (a).
 	      \begin{solution}[a)]
@@ -380,7 +383,9 @@
 	      \end{solution}
 	\item In the manufacturing of parts, the following data were obtained for the daily percentage of defectives in samples of 1000 parts for 38 days. Construct a control chart and plot these points. % fig_prob57
 	      \begin{solution}
-		      % fig_prob57
+		      \begin{center}
+			      \includegraphics[width=0.8\textwidth]{fig_prob57.png}
+		      \end{center}
 		      La media de las proporciones defectuosas es $\bar{p} = 2.48\%$.
 		      $$\sigma_p = \sqrt{\frac{2.48 \times 97.52}{1000}} = 0.492\%$$
 		      Límites a 3 sigma: $\text{LCL} = 1.01\%$, $\text{UCL} = 3.96\%$.
@@ -424,7 +429,9 @@
 	      \end{solution}
 	\item For $n = 12$ and $p = 1/4$, plot on the same piece of graph paper (a) the binomial histogram, (b) the Poisson histogram, and (c) the fitted normal curve by ordinates. Note the extent to which (b) and (c) approximate the binomial. % fig_prob64
 	      \begin{solution}
-		      % fig_prob64
+		      \begin{center}
+			      \includegraphics[width=0.8\textwidth]{fig_prob64.png}
+		      \end{center}
 		      Se comparan la distribución Binomial $(12, 1/4)$, Poisson ($\lambda = 3$) y la curva Normal $(\mu = 3, \sigma = 1.5)$.
 	      \end{solution}
 	\item A source of liquid is known to contain bacteria with the mean number of bacteria per cubic centimeter equal to 3. Ten 1-cubic centimeter test tubes are filled with the liquid. Assuming the Poisson distribution is applicable, calculate the probability (a) that all 10 test tubes will show growth, that is, contain at least 1 bacterium each and (b) that exactly 7 test tubes will show growth.
@@ -597,5 +604,4 @@
 		      Esto equivale a vender 49 o menos boletos en los primeros $t$ minutos:
 		      $$P(N(t) \le 49) = \sum_{x=0}^{49} \frac{e^{-10t} (10t)^x}{x!}$$
 	      \end{solution}
-\end{enumerate}
 \end{enumerate}
